@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Recover and publish the November 30 weekly article; verify public page and LinkedIn result.
 - [x] Local SEO: page titles, headings and business details for manpower supplier Vapi, skilled workers Sarigam, GIDC labour rates
 - [ ] Local SEO: owner to fix Sulekha name, check existing listings and create free listings per marketing/local-seo-plan.md
 - [x] Phase 5C: free WhatsApp quick-enquiry card on service and locations pages, page-aware mobile WhatsApp button

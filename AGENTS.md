@@ -1,4 +1,5 @@
 # Project Architecture Rules
+- Validate AI topic suggestions individually; reject invalid scopes rather than guessing reach so one malformed suggestion cannot abort fresh discovery.
 - Monthly reports aggregate contact enquiries, job applications, and source-labelled leads using Indian calendar-month boundaries; keep exports paginated and spreadsheet-safe, and CV links signed so owner reports are complete without exposing private files.
 
 - Keep calculator motion and elevation styles scoped under `.calculator-page` so they cannot affect other pages; this preserves the site's existing visual behavior.
