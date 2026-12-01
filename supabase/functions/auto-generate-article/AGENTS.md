@@ -1,0 +1,3 @@
+# Weekly article rules
+- Validate AI topic suggestions individually; reject invalid scopes rather than guessing reach so one malformed suggestion cannot abort fresh discovery.
+- The weekly article reuses the latest Monday `growth_reports` snapshot (last 8 days: Search Console, Bing, Semrush, Google Business, local demand) via `auto-generate-article/growth-signals.ts`, falling back to free Search Console queries; buyer searches only steer topics backed by fresh seven-day news, stored evidence is re-checked for freshness, and signal failures never block publication, so no extra paid calls are made.

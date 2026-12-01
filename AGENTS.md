@@ -1,5 +1,5 @@
 # Project Architecture Rules
-- Validate AI topic suggestions individually; reject invalid scopes rather than guessing reach so one malformed suggestion cannot abort fresh discovery.
+- Weekly article topic rules live in `supabase/functions/auto-generate-article/AGENTS.md`.
 - Monthly reports aggregate contact enquiries, job applications, and source-labelled leads using Indian calendar-month boundaries; keep exports paginated and spreadsheet-safe, and CV links signed so owner reports are complete without exposing private files.
 
 - Keep calculator motion and elevation styles scoped under `.calculator-page` so they cannot affect other pages; this preserves the site's existing visual behavior.
@@ -18,7 +18,6 @@
 - LinkedIn posting claims a `publishing` social_posts row before calling LinkedIn; a partial unique index allows one publishing/published row per article, so retries and parallel runs cannot double-post.
 - Google Business updates use a dedicated admin-only function and unique location/update claims; weekly publishing requires an explicit opt-in, and unknown provider outcomes stay locked to prevent duplicate public posts.
 - The Monday growth engine owns automatic Google posts, reusing stored FAQs with a factual service fallback and an Indian-week dedupe key; article hooks skip posting to avoid a second update, and the briefing reports provider acceptance separately from visibility.
-- Search Console buyer queries may inform weekly discovery only when backed by fresh seven-day news; monitoring failures never block the weekly article.
 - WhatsApp quick enquiries build complete prefilled messages from visitor choices (service, headcount 1–500, area, shift, start) via `enquiryLinks.ts` free `wa.me` links, with the same message offered to the stored quote form; this keeps leads zero-cost and recoverable when WhatsApp is not used.
 - Local target searches map to one page each (homepage: manpower supplier Vapi; skilled-operator service page: skilled workers Sarigam; /services rate card: GIDC labour rates); keep titles/headings aligned to that map so pages don't compete for the same query.
 - Enquiry links carry service, area or calculator assumptions into the existing stored contact form and WhatsApp; shared industrial-area content refines existing pages rather than creating duplicate city doorway pages.
