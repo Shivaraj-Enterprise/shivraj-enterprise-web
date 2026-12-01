@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { isDuplicate, preferredScope, isoWeek, jaccard, weeklyPublicationState } from "./topics.ts";
+import { isDuplicate, preferredScope, scopeCandidates, isoWeek, jaccard, weeklyPublicationState } from "./topics.ts";
 
 Deno.test("near-identical topics are rejected as duplicates", () => {
   assertEquals(isDuplicate("Minimum wages Gujarat 2026 update", ["Minimum Wages in Gujarat 2026"]), true);
@@ -10,11 +10,18 @@ Deno.test("different topics are allowed", () => {
 Deno.test("similarity at 0.5 counts as duplicate", () => {
   assertEquals(jaccard("alpha beta", "alpha gamma beta delta") >= 0.5, true);
 });
-Deno.test("monthly mix starts local, then india, then global", () => {
-  assertEquals(preferredScope([]), "local");
-  assertEquals(preferredScope(["local", "local"]), "india");
-  assertEquals(preferredScope(["local", "local", "india"]), "global");
-  assertEquals(preferredScope(["local", "india", "global"]), "local");
+Deno.test("strict Local National Local International calendar rotation repeats across months", () => {
+  const dates = ["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21", "2026-12-28", "2027-01-04"];
+  assertEquals(dates.map(date => preferredScope(new Date(`${date}T03:30:00Z`))), ["local", "india", "local", "global", "local", "india"]);
+});
+Deno.test("rotation changes at Monday midnight Indian time", () => {
+  assertEquals(preferredScope(new Date("2026-12-06T18:29:59Z")), "local");
+  assertEquals(preferredScope(new Date("2026-12-06T18:30:00Z")), "india");
+});
+Deno.test("wrong scopes cannot win or substitute when this week's scope has no fresh candidate", () => {
+  const candidates = [{ scope: "local" as const, score: 100 }, { scope: "india" as const, score: 30 }];
+  assertEquals(scopeCandidates(candidates, "india"), [{ scope: "india", score: 30 }]);
+  assertEquals(scopeCandidates(candidates, "global"), []);
 });
 Deno.test("iso week label", () => {
   assertEquals(isoWeek(new Date("2026-11-16T03:30:00Z")), "2026-W47");

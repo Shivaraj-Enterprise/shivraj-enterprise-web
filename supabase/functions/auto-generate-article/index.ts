@@ -343,8 +343,6 @@ Deno.serve(async (req) => {
       const { data: posts } = await supabase.from("blog_posts").select("title, slug");
       const { data: past } = await supabase.from("blog_topic_history").select("keyword, scope, created_at").eq("chosen", true);
       const existing = [...(posts ?? []).map((p) => p.title as string), ...(posts ?? []).map((p) => (p.slug as string).replace(/-/g, " ")), ...(past ?? []).map((p) => p.keyword as string)];
-      const monthStart = new Date(); monthStart.setUTCDate(1); monthStart.setUTCHours(0, 0, 0, 0);
-      const usedScopes = (past ?? []).filter((p) => new Date(p.created_at as string) >= monthStart).map((p) => p.scope as Scope);
       signals = await loadGrowthSignals();
       const candidates = await findTrends(new Date().toISOString().slice(0, 10), research, signals);
       // Search demand guides fresh discovery, but never replaces last-seven-days news research.
@@ -356,7 +354,7 @@ Deno.serve(async (req) => {
           if (news.length) candidates.push({ keyword: phrase, angle: `Answer the industrial buyer question "${phrase}" in the context of this week's verified news.`, category: "Manpower Supply", tags: ["Industrial Staffing", "Labour Contractor", "Vapi GIDC"], scope: "local", kind: "trending", sources: news });
         }
       } catch (e) { console.error("Optional search-demand discovery:", e instanceof Error ? e.message : String(e)); }
-      const { chosen, all } = await pickBest(candidates, existing, usedScopes, signals);
+      const { chosen, all } = await pickBest(candidates, existing, new Date(), signals);
       if (all.length) {
         await supabase.from("blog_topic_history").insert(all.map((c) => ({
           week, keyword: c.keyword.slice(0, 200), normalized_keyword: normalize(c.keyword), angle: c.angle?.slice(0, 500),
@@ -374,7 +372,8 @@ Deno.serve(async (req) => {
       await unlock();
       return json({ ok: true, skipped: "no fresh topic found this week" });
     }
-    const articleTopic: TopicInput = { ...topic, searchPhrases: [...signals.searchQueries, ...signals.semrushKeywords, ...signals.semrushQuestions].filter(p => p !== topic!.keyword.toLowerCase()).slice(0, 8) };
+    const chosenKeyword = topic.keyword.toLowerCase();
+    const articleTopic: TopicInput = { ...topic, searchPhrases: [...signals.searchQueries, ...signals.semrushKeywords, ...signals.semrushQuestions].filter(p => p !== chosenKeyword).slice(0, 8) };
     const baseSlug = slugify(topic.keyword);
     const slug = await ensureUniqueSlug(baseSlug);
     const { article, score, report } = await generateAndScore(articleTopic, slug).catch(async (error) => {

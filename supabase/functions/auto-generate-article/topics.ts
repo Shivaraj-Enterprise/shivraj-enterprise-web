@@ -21,18 +21,17 @@ export function isDuplicate(candidate: string, existing: string[]): boolean {
 
 export type Scope = "local" | "india" | "global";
 
-/** Monthly balance target: 2 local, 1 india, 1 global. Returns the scope most under target this month. */
-export function preferredScope(usedThisMonth: Scope[]): Scope {
-  const target: Record<Scope, number> = { local: 2, india: 1, global: 1 };
-  const count: Record<Scope, number> = { local: 0, india: 0, global: 0 };
-  for (const s of usedThisMonth) if (s in count) count[s]++;
-  const order: Scope[] = ["local", "india", "global"];
-  let best: Scope = "local", gap = -Infinity;
-  for (const s of order) {
-    const g = target[s] - count[s];
-    if (g > gap) { gap = g; best = s; }
-  }
-  return best;
+/** Calendar-week rotation anchored to the November 30 local article, in Indian time. */
+export function preferredScope(now: Date = new Date()): Scope {
+  const cycle: Scope[] = ["local", "india", "local", "global"];
+  const anchor = Date.UTC(2026, 10, 30);
+  const week = Math.floor((now.getTime() + 330 * 60000 - anchor) / (7 * 86400000));
+  return cycle[((week % cycle.length) + cycle.length) % cycle.length];
+}
+
+/** No other reach may replace this week's scope, even when its score is higher. */
+export function scopeCandidates<T extends { scope: Scope }>(candidates: T[], scope: Scope): T[] {
+  return candidates.filter(candidate => candidate.scope === scope);
 }
 
 /** ISO week label like 2026-W46, used for once-per-week limits. */

@@ -1,5 +1,5 @@
 // Weekly discovery uses publisher content, with free Google News fallback.
-import { isDuplicate, normalize, preferredScope, type Scope } from "./topics.ts";
+import { isDuplicate, normalize, preferredScope, scopeCandidates, type Scope } from "./topics.ts";
 import { z } from "npm:zod@3.25.76";
 import { createNewsResearch, googleNewsSearch, type NewsResearch, type NewsSource } from "../_shared/news-research.ts";
 import { editorialJson, GatewayStop } from "../_shared/editorial-ai.ts";
@@ -50,20 +50,20 @@ function demandBlock(s: GrowthSignals): string {
 }
 
 /** Helper 2: topic picker. Removes duplicates, checks search interest, picks one. */
-export async function pickBest(candidates: Topic[], existingTitles: string[], usedScopes: Scope[], signals: GrowthSignals = EMPTY_SIGNALS): Promise<{ chosen: Topic | null; all: (Topic & { score?: number; rejected?: string })[] }> {
-  const all: (Topic & { score?: number; rejected?: string })[] = candidates.map((c) => isDuplicate(c.keyword, existingTitles) ? { ...c, rejected: "too similar to an existing article" } : { ...c });
-  const fresh = all.filter((c) => !c.rejected);
+export async function pickBest(candidates: Topic[], existingTitles: string[], now: Date, signals: GrowthSignals = EMPTY_SIGNALS): Promise<{ chosen: Topic | null; all: (Topic & { score?: number; rejected?: string })[] }> {
+  const want = preferredScope(now);
+  const all: (Topic & { score?: number; rejected?: string })[] = candidates.map((c) => isDuplicate(c.keyword, existingTitles) ? { ...c, rejected: "too similar to an existing article" } : c.scope !== want ? { ...c, rejected: `weekly rotation requires ${want}` } : { ...c });
+  const fresh = scopeCandidates(all.filter((c) => !c.rejected), want);
   if (!fresh.length) return { chosen: null, all };
   // Second search pass: how much fresh coverage each topic has right now.
   const coverage = await Promise.all(fresh.map(async (c) => ({ keyword: c.keyword, recent_articles: (await googleNewsSearch(c.keyword, 10)).length })));
-  const want = preferredScope(usedScopes);
   const out = z.object({ scores: z.array(z.object({ i: z.number().int().nonnegative(), score: z.number().min(0).max(100) })), best: z.number().int().nonnegative(), reason: z.string() }).parse(await editorialJson(
     `You are an SEO strategist. ${COMPANY} Pick topics likely to bring Google visitors who could become buyer enquiries.`,
     `Candidates: ${JSON.stringify(fresh.map((c, i) => ({ i, keyword: c.keyword, angle: c.angle, scope: c.scope, kind: c.kind })))}
 Recent news volume per keyword (last 7 days, signal of trending interest): ${JSON.stringify(coverage)}
 ${signals.searchQueries.length || signals.semrushKeywords.length ? `Searches real buyers used this week (Google, Bing, Semrush): ${JSON.stringify([...signals.searchQueries, ...signals.semrushKeywords, ...signals.semrushQuestions])}. Score higher when a topic matches these.` : ""}
 ${signals.googleBusiness ? `Google Business Profile last week: ${signals.googleBusiness.calls} call clicks, ${signals.googleBusiness.websiteClicks} website clicks, ${signals.googleBusiness.directions} direction requests (local buyer intent).` : ""}
-This month we still need a "${want}" article; prefer that reach if quality is similar. Score each 0-100 for search demand, buyer intent, how winnable it is for a small site, and freshness.
+This week's strict rotation requires a "${want}" article; all candidates have that reach. Score each 0-100 for search demand, buyer intent, how winnable it is for a small site, and freshness.
 Return JSON {"scores":[{"i":number,"score":number}],"best":number,"reason":"one sentence"}`));
   for (const s of out.scores) if (fresh[s.i]) fresh[s.i].score = s.score;
   const best = fresh[out.best] ?? fresh[0];
