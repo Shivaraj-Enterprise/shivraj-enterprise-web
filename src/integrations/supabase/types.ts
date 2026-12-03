@@ -27,6 +27,7 @@ export type Database = {
           updated_at: string
           url_expires_at: string | null
         }
+        ComputedFields: never
         Insert: {
           aspect_ratio?: string
           created_at?: string
@@ -61,6 +62,7 @@ export type Database = {
           paused_reason: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           last_week?: string | null
@@ -82,6 +84,7 @@ export type Database = {
           post_id: string
           tag_id: string
         }
+        ComputedFields: never
         Insert: {
           post_id: string
           tag_id: string
@@ -124,6 +127,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           content?: string
@@ -165,6 +169,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -192,9 +197,10 @@ export type Database = {
           reason: string | null
           scope: string
           score: number | null
-          sources: Json
+          sources: NonNullable<Json>
           week: string
         }
+        ComputedFields: never
         Insert: {
           angle?: string | null
           chosen?: boolean
@@ -207,7 +213,7 @@ export type Database = {
           reason?: string | null
           scope?: string
           score?: number | null
-          sources?: Json
+          sources?: NonNullable<Json>
           week: string
         }
         Update: {
@@ -222,7 +228,7 @@ export type Database = {
           reason?: string | null
           scope?: string
           score?: number | null
-          sources?: Json
+          sources?: NonNullable<Json>
           week?: string
         }
         Relationships: []
@@ -241,6 +247,7 @@ export type Database = {
           user_agent: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -286,6 +293,7 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           blog_post_id?: string | null
           content: string
@@ -330,6 +338,7 @@ export type Database = {
           review_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_publish?: boolean
           id?: string
@@ -356,17 +365,18 @@ export type Database = {
           email_sent: boolean
           error_message: string | null
           id: string
-          metrics: Json
-          opportunities: Json
+          metrics: NonNullable<Json>
+          opportunities: NonNullable<Json>
           week: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email_sent?: boolean
           error_message?: string | null
           id?: string
-          metrics?: Json
-          opportunities?: Json
+          metrics?: NonNullable<Json>
+          opportunities?: NonNullable<Json>
           week: string
         }
         Update: {
@@ -374,8 +384,8 @@ export type Database = {
           email_sent?: boolean
           error_message?: string | null
           id?: string
-          metrics?: Json
-          opportunities?: Json
+          metrics?: NonNullable<Json>
+          opportunities?: NonNullable<Json>
           week?: string
         }
         Relationships: []
@@ -397,6 +407,7 @@ export type Database = {
           skill_level: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_location?: string | null
@@ -445,6 +456,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           chunk_index?: number
           content: string
@@ -494,6 +506,7 @@ export type Database = {
           worker_type: string | null
           workers_required: string | null
         }
+        ComputedFields: never
         Insert: {
           company_name?: string | null
           contact_person?: string | null
@@ -541,6 +554,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -563,6 +577,7 @@ export type Database = {
           unit8: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -596,6 +611,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           id?: string
@@ -628,6 +644,7 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           article_url?: string | null
           blog_post_id?: string | null
@@ -663,6 +680,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -681,16 +699,17 @@ export type Database = {
         Row: {
           active: boolean
           created_at: string
-          faqs: Json
+          faqs: NonNullable<Json>
           id: string
           keywords: string[]
           topic: string
           week: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
-          faqs?: Json
+          faqs?: NonNullable<Json>
           id?: string
           keywords?: string[]
           topic: string
@@ -699,7 +718,7 @@ export type Database = {
         Update: {
           active?: boolean
           created_at?: string
-          faqs?: Json
+          faqs?: NonNullable<Json>
           id?: string
           keywords?: string[]
           topic?: string
@@ -712,7 +731,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      get_monthly_report_secret: { Args: never; Returns: string }
+      get_monthly_report_secret: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       grant_admin_by_email: { Args: { _email: string }; Returns: Json }
       has_role: {
         Args: {
@@ -722,7 +744,7 @@ export type Database = {
         Returns: boolean
       }
       list_admins: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           granted_at: string
