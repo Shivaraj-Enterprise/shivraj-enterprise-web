@@ -11,6 +11,17 @@ const LINKEDIN_API_KEY = Deno.env.get("LINKEDIN_API_KEY");
 const GW = "https://connector-gateway.lovable.dev/linkedin";
 const SITE = "https://shivraj-enterprise.lovable.app";
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE);
+import { escapeCommentary, professionalCaption, readMinutes } from "./caption.ts";
+
+type Article = { id: string; slug: string; title: string; excerpt: string | null; content: string | null; learn_questions: string[] | null; published: boolean };
+const ARTICLE_COLS = "id, slug, title, excerpt, content, learn_questions, published";
+
+// Same text as the blog's "Professional" share option, built from the stored article.
+async function articleCaption(post: Article, url: string): Promise<string> {
+  const { data: links } = await supabase.from("blog_post_tags").select("blog_tags(name)").eq("post_id", post.id);
+  const tags = (links ?? []).map((l: any) => l.blog_tags?.name).filter(Boolean) as string[];
+  return professionalCaption({ title: post.title, url, excerpt: post.excerpt, tags, questions: post.learn_questions, readMinutes: readMinutes(post.content ?? "") });
+}
 
 const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
@@ -79,7 +90,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (!(await isAuthorized(req))) return json({ ok: false, error: "Unauthorized" }, 401);
 
-  let body: { post_id?: string; source?: string; retry_of?: string; action?: string; topic?: string; notes?: string; link?: string; content?: string; draft_id?: string } = {};
+  let body: { post_id?: string; source?: string; retry_of?: string; action?: string; topic?: string; notes?: string; link?: string; content?: string; draft_id?: string; pdf_url?: string } = {};
   try { body = await req.json(); } catch { /* empty */ }
   const uuid = /^[0-9a-f-]{36}$/i;
   if (body.action) return studio(body);
@@ -97,7 +108,7 @@ Deno.serve(async (req) => {
   }
   if (!body.post_id || !uuid.test(body.post_id)) return json({ ok: false, error: "post_id required" }, 400);
 
-  const { data: post } = await supabase.from("blog_posts").select("id, slug, title, excerpt, published").eq("id", body.post_id).maybeSingle();
+  const { data: post } = await supabase.from("blog_posts").select(ARTICLE_COLS).eq("id", body.post_id).maybeSingle();
   if (!post || !post.published) return json({ ok: false, error: "published post not found" }, 404);
 
   const url = `${SITE}/blog/${post.slug}`;
@@ -122,7 +133,7 @@ Deno.serve(async (req) => {
 
   let content = "";
   try {
-    content = await writeCopy(post.title, post.excerpt ?? "", url);
+    content = await articleCaption(post as Article, url);
     const urn = await publish(content, url, post.title, post.excerpt ?? "");
     await supabase.from("social_posts").update({ content, status: "published", external_urn: urn, published_at: new Date().toISOString() }).eq("id", rowId);
     return json({ ok: true, urn });
@@ -137,21 +148,23 @@ Deno.serve(async (req) => {
 // ---- Phase 2: Social Studio composer (generate, drafts, custom publish) ----
 const okLink = (l?: string) => { try { const u = new URL(l ?? ""); return u.protocol === "https:" ? u.toString() : null; } catch { return null; } };
 
-async function studio(b: { action?: string; post_id?: string; topic?: string; notes?: string; link?: string; content?: string; draft_id?: string }) {
+async function studio(b: { action?: string; post_id?: string; topic?: string; notes?: string; link?: string; content?: string; draft_id?: string; pdf_url?: string }) {
   const uuid = /^[0-9a-f-]{36}$/i;
   const link = b.link ? okLink(b.link) : null;
   if (b.link && !link) return json({ ok: false, error: "link must be an https URL" }, 400);
   if (b.draft_id && !uuid.test(b.draft_id)) return json({ ok: false, error: "invalid draft_id" }, 400);
   const content = (b.content ?? "").trim();
 
+  if (b.action === "publish_carousel") return carousel(b.post_id, b.pdf_url);
+
   if (b.action === "generate") {
     try {
       if (b.post_id) {
         if (!uuid.test(b.post_id)) return json({ ok: false, error: "invalid post_id" }, 400);
-        const { data: post } = await supabase.from("blog_posts").select("slug, title, excerpt, published").eq("id", b.post_id).maybeSingle();
+        const { data: post } = await supabase.from("blog_posts").select(ARTICLE_COLS).eq("id", b.post_id).maybeSingle();
         if (!post?.published) return json({ ok: false, error: "published post not found" }, 404);
         const url = `${SITE}/blog/${post.slug}`;
-        return json({ ok: true, content: await writeCopy(post.title, post.excerpt ?? "", url), link: url });
+        return json({ ok: true, content: await articleCaption(post as Article, url), link: url });
       }
       const topic = (b.topic ?? "").trim().slice(0, 300);
       if (!topic) return json({ ok: false, error: "topic or article required" }, 400);
@@ -220,4 +233,70 @@ async function publishText(text: string, link: string | null): Promise<string> {
   });
   if (!r.ok) throw new Error(`ugcPosts ${r.status}: ${await r.text()}`);
   return r.headers.get("x-restli-id") ?? (await r.json().catch(() => ({}))).id ?? "";
+}
+
+// ---- Swipeable carousel (PDF document) post for a published article ----
+// Logged under its own platform key so the article's link post and its carousel are each posted once.
+const liVersion = () => { const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - 2); return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}`; };
+
+async function carousel(postId?: string, pdfUrl?: string) {
+  if (!postId || !/^[0-9a-f-]{36}$/i.test(postId)) return json({ ok: false, error: "post_id required" }, 400);
+  const pdf = okLink(pdfUrl);
+  const host = pdf ? new URL(pdf).hostname : "";
+  if (!pdf || !(host.endsWith(".canva.com") || host === new URL(SUPABASE_URL).hostname)) return json({ ok: false, error: "pdf_url must be a Canva export or project storage https link" }, 400);
+  const { data: post } = await supabase.from("blog_posts").select(ARTICLE_COLS).eq("id", postId).maybeSingle();
+  if (!post?.published) return json({ ok: false, error: "published post not found" }, 404);
+  const url = `${SITE}/blog/${post.slug}`;
+  const content = await articleCaption(post as Article, url);
+  const { data: claimed, error } = await supabase.from("social_posts")
+    .insert({ blog_post_id: post.id, platform: "linkedin_carousel", content, article_url: url, status: "publishing", source: "manual" }).select("id").single();
+  if (error?.code === "23505") return json({ ok: true, skipped: "carousel already posted or in progress" });
+  if (error) return json({ ok: false, error: error.message }, 500);
+  try {
+    const file = await fetch(pdf);
+    if (!file.ok) throw new Error(`carousel file ${file.status}`);
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    if (bytes.length > 50_000_000 || new TextDecoder().decode(bytes.slice(0, 4)) !== "%PDF") throw new Error("carousel file must be a PDF under 50 MB");
+    const urn = await publishDocument(content, bytes, post.title);
+    await supabase.from("social_posts").update({ status: "published", external_urn: urn, published_at: new Date().toISOString() }).eq("id", claimed.id);
+    return json({ ok: true, urn });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error("publish carousel failed:", msg);
+    await supabase.from("social_posts").update({ status: "failed", error_message: msg.slice(0, 1000) }).eq("id", claimed.id);
+    return json({ ok: false, error: msg }, 502);
+  }
+}
+
+async function publishDocument(text: string, pdf: Uint8Array, title: string): Promise<string> {
+  if (!LINKEDIN_API_KEY) throw new Error("LinkedIn is not connected");
+  const h = { Authorization: `Bearer ${LOVABLE_API_KEY}`, "X-Connection-Api-Key": LINKEDIN_API_KEY };
+  const rest = { ...h, "Content-Type": "application/json", "X-Restli-Protocol-Version": "2.0.0", "LinkedIn-Version": liVersion() };
+  const me = await fetch(`${GW}/v2/userinfo`, { headers: h });
+  if (!me.ok) throw new Error(`userinfo ${me.status}: ${await me.text()}`);
+  const author = `urn:li:person:${(await me.json()).sub}`;
+  const init = await fetch(`${GW}/rest/documents?action=initializeUpload`, { method: "POST", headers: rest, body: JSON.stringify({ initializeUploadRequest: { owner: author } }) });
+  if (!init.ok) throw new Error(`document init ${init.status}: ${await init.text()}`);
+  const { uploadUrl, document } = (await init.json()).value ?? {};
+  if (!document || !/^https:\/\/([a-z0-9-]+\.)*linkedin\.com\//.test(uploadUrl ?? "")) throw new Error("LinkedIn returned no upload address");
+  const up = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": "application/pdf" }, body: new Blob([pdf as BlobPart], { type: "application/pdf" }) });
+  if (!up.ok) throw new Error(`document upload ${up.status}: ${await up.text()}`);
+  // LinkedIn processes the slides for a few seconds before the document can be attached.
+  for (let i = 0; i < 15; i++) {
+    const st = await fetch(`${GW}/rest/documents/${encodeURIComponent(document)}`, { headers: rest });
+    const status = st.ok ? (await st.json()).status : "";
+    if (status === "AVAILABLE") break;
+    if (status === "PROCESSING_FAILED") throw new Error("LinkedIn could not process the carousel file");
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  const r = await fetch(`${GW}/rest/posts`, {
+    method: "POST", headers: rest,
+    body: JSON.stringify({
+      author, commentary: escapeCommentary(text).slice(0, 3000), visibility: "PUBLIC", lifecycleState: "PUBLISHED", isReshareDisabledByAuthor: false,
+      distribution: { feedDistribution: "MAIN_FEED", targetEntities: [], thirdPartyDistributionChannels: [] },
+      content: { media: { title: title.slice(0, 200), id: document } },
+    }),
+  });
+  if (!r.ok) throw new Error(`posts ${r.status}: ${await r.text()}`);
+  return r.headers.get("x-restli-id") ?? "";
 }
