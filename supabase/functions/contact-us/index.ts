@@ -8,6 +8,25 @@ const supabaseAdmin = createClient(
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
 );
 
+// Returns true only for the first claim of an address on an Indian calendar day; any failure skips the reply.
+async function claimCustomerReply(email: string): Promise<boolean> {
+  try {
+    const secret = Deno.env.get("INTERNAL_FUNCTION_SECRET") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    if (!secret) return false;
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = await crypto.subtle.sign("HMAC", key, enc.encode(`customer-reply:v1:${email.trim().toLowerCase()}`));
+    const email_hash = Array.from(new Uint8Array(mac)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    const day = new Date(Date.now() + 5.5 * 3600_000).toISOString().slice(0, 10);
+    const { error } = await supabaseAdmin.from("customer_reply_claims").insert({ email_hash, day });
+    if (error && error.code !== "23505") console.error("Reply claim failed:", error.message);
+    return !error;
+  } catch (e) {
+    console.error("Reply claim failed:", e);
+    return false;
+  }
+}
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -213,10 +232,8 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     // One automatic reply per email address per day, so the form can't be used to spam anyone.
-    const { count: recent } = await supabaseAdmin.from("contact_submissions").select("id", { count: "exact", head: true })
-      .ilike("email", formData.email).gte("created_at", new Date(Date.now() - 864e5).toISOString());
-    // The outcome stays server-side so the reply never reveals whether an address enquired before.
-    if ((recent ?? 0) <= 1) {
+    // Claimed in its own table by a keyed fingerprint, so saved enquiries are never looked up by a visitor-typed address.
+    if (await claimCustomerReply(formData.email)) {
       await sendCustomerConfirmation({ to: formData.email, name: formData.name, kind: formData.inquiryType });
     }
 

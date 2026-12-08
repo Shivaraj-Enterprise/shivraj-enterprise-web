@@ -276,6 +276,25 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_reply_claims: {
+        Row: {
+          created_at: string
+          day: string
+          email_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          email_hash: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          email_hash?: string
+        }
+        Relationships: []
+      }
       google_business_posts: {
         Row: {
           blog_post_id: string | null
