@@ -55,7 +55,7 @@ const Careers = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const v = schema.safeParse(f);
-    if (!v.success) { toast({ title: "Please check the form", description: v.error.errors[0].message, variant: "destructive" }); return; }
+    if (!v.success) { toast({ title: "Please check the form", description: v.error.issues[0].message, variant: "destructive" }); return; }
     if (!cv) { toast({ title: "Please upload your CV", description: "Attach your CV as a PDF, Word file or photo.", variant: "destructive" }); formRef.current?.scrollIntoView({ behavior: "smooth" }); return; }
     if (cv.size > 5 * 1024 * 1024) { toast({ title: "CV too large", description: "Max 5 MB", variant: "destructive" }); return; }
     setSending(true);

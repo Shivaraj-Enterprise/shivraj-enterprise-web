@@ -3,12 +3,12 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { defineMcp } from "npm:@lovable.dev/mcp-js@3.3.1";
 
 // src/lib/mcp/tools/list-blog-posts.ts
 import { createClient } from "npm:@supabase/supabase-js@^2.105.4";
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.20.1";
-import { z } from "npm:zod@^3.25.76";
+import { defineTool } from "npm:@lovable.dev/mcp-js@3.3.1";
+import { z } from "npm:zod@^4.6.7";
 
 // src/lib/mcp/static-posts.ts
 var BASE = "https://shivraj-enterprise.lovable.app/blog";
@@ -91,8 +91,8 @@ var list_blog_posts_default = defineTool({
 
 // src/lib/mcp/tools/get-blog-post.ts
 import { createClient as createClient2 } from "npm:@supabase/supabase-js@^2.105.4";
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.20.1";
-import { z as z2 } from "npm:zod@^3.25.76";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.3.1";
+import { z as z2 } from "npm:zod@^4.6.7";
 var get_blog_post_default = defineTool2({
   name: "get_blog_post",
   title: "Get blog post",
@@ -141,7 +141,7 @@ var get_blog_post_default = defineTool2({
 
 // src/lib/mcp/tools/get-rate-card.ts
 import { createClient as createClient3 } from "npm:@supabase/supabase-js@^2.105.4";
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@3.3.1";
 var get_rate_card_default = defineTool3({
   name: "get_rate_card",
   title: "Get manpower rate card",
@@ -166,7 +166,7 @@ var get_rate_card_default = defineTool3({
 });
 
 // src/lib/mcp/tools/get-company-info.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.20.1";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@3.3.1";
 var COMPANY_INFO = {
   name: "SHIVRAJ ENTERPRISE",
   tagline: "Manpower supply, outsourcing and industrial housekeeping in Vapi GIDC, Gujarat.",
@@ -213,5 +213,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.20.1/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@3.3.1/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
