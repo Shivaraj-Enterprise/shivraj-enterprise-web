@@ -2,7 +2,7 @@
 // every request re-checks that the article is still published.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { z } from "npm:zod@3.25.76";
+import { z } from "npm:zod@^4.6.7";
 
 const STATIC_SLUGS = new Set([
   "gst-tds-manpower-supply-guide",

@@ -1,4 +1,4 @@
-import { z } from "npm:zod@3.25.76";
+import { z } from "npm:zod@^4.6.7";
 
 const TopicSchema = z.object({
   keyword: z.string().min(3).max(200), angle: z.string().min(5).max(500), category: z.string().max(60),

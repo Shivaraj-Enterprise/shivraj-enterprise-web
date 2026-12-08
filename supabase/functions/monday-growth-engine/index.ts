@@ -1,6 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { z } from "npm:zod@3.25.76";
+import { z } from "npm:zod@^4.6.7";
 import { createNewsResearch, researchBuyerNews } from "../_shared/news-research.ts";
 import { editorialJson } from "../_shared/editorial-ai.ts";
 import { createDemandResearch } from "../_shared/demand-research.ts";

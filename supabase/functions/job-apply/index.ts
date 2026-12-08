@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { Resend } from "npm:resend@2.0.0";
-import { z } from "npm:zod@3.25.76";
+import { z } from "npm:zod@^4.6.7";
 
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));

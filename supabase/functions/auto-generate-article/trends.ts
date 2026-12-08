@@ -1,6 +1,6 @@
 // Weekly discovery uses publisher content, with free Google News fallback.
 import { isDuplicate, normalize, preferredScope, scopeCandidates, type Scope } from "./topics.ts";
-import { z } from "npm:zod@3.25.76";
+import { z } from "npm:zod@^4.6.7";
 import { createNewsResearch, googleNewsSearch, type NewsResearch, type NewsSource } from "../_shared/news-research.ts";
 import { editorialJson, GatewayStop } from "../_shared/editorial-ai.ts";
 import { parseTopicOutput } from "./topic-output.ts";
