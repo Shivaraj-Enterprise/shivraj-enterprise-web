@@ -1,6 +1,6 @@
 # Project Architecture Rules
 - Weekly article topic rules live in `supabase/functions/auto-generate-article/AGENTS.md`.
-- Monthly reports aggregate contact enquiries, job applications, and source-labelled leads using Indian calendar-month boundaries; keep exports paginated and spreadsheet-safe, and CV links signed so owner reports are complete without exposing private files.
+- Monthly reports aggregate contact enquiries, job applications, and source-labelled leads using Indian calendar-month boundaries; keep exports paginated and spreadsheet-safe, and point CV references at the sign-in-protected admin page instead of file links, so reports never carry a shareable link to a private CV.
 
 - Keep calculator motion and elevation styles scoped under `.calculator-page` so they cannot affect other pages; this preserves the site's existing visual behavior.
 - Use the `@react-bits` shadcn registry for React Bits components; `.agents/mcp_config.json` configures its local shadcn MCP client without changing the website's own MCP server.
@@ -22,7 +22,7 @@
 - Local target searches map to one page each (homepage: manpower supplier Vapi; skilled-operator service page: skilled workers Sarigam; /services rate card: GIDC labour rates); keep titles/headings aligned to that map so pages don't compete for the same query.
 - Enquiry links carry service, area or calculator assumptions into the existing stored contact form and WhatsApp; shared industrial-area content refines existing pages rather than creating duplicate city doorway pages.
 - Quote and company-profile alerts use a shared sender with event-derived idempotency keys (Resend first, business Gmail fallback); customer auto-replies go from the business Gmail at most once per address per day to prevent abuse; save leads before notifying and distinguish provider acceptance from delivery so failures never cause lost leads or false delivery claims.
-- Candidate sourcing reuses private job applications and short-lived CV links; recruitment sharing contains only public job information and requires an explicit owner action to avoid exposing applicant data or broadcasting automatically.
+- Candidate sourcing reuses private job applications, opening CVs through the admin's own session with no signed links; recruitment sharing contains only public job information and requires an explicit owner action to avoid exposing applicant data or broadcasting automatically.
 - Monday growth engine (`monday-growth-engine`) snapshots weekly Google and Bing data plus up to 3 Semrush keyword calls (free-plan quota) into `growth_reports`, emails the owner, and writes 3 search-driven FAQs into `weekly_trending_content` (read by the homepage) and resubmits the sitemap plus last week's articles to Bing; it never edits code or business facts (rates, contacts), so live changes stay safe.
 - Monday local demand research uses one cached, batched Perplexity Search request with Google News fallback; only dated seven-day local industry evidence enters FAQs and the stored owner briefing, so speculative expansion/tender signals never become confirmed leads or automatic outreach.
 - LinkedIn caption and carousel rules live in `supabase/functions/publish-linkedin/AGENTS.md`.

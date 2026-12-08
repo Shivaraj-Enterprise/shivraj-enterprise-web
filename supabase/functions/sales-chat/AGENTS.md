@@ -1,0 +1,1 @@
+- `sales-chat` signs each reply and accepts earlier assistant turns only with that signature (`turns.ts`); visitors can never supply assistant text, which keeps saved leads from being steered by forged history.

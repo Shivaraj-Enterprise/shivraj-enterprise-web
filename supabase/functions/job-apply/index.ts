@@ -6,6 +6,7 @@ import { z } from "npm:zod@3.25.76";
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 const OWNER = "shivrajenterprise1234@gmail.com";
+const ADMIN_CVS = "https://shivraj-enterprise.lovable.app/admin/job-applications";
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -68,11 +69,8 @@ Deno.serve(async (req) => {
     const { data: ins, error: insErr } = await admin.from("job_applications").insert(row).select("id").single();
     if (insErr) throw new Error(insErr.message);
 
-    let cvLink = "";
-    if (cv_path) {
-      const { data: s } = await admin.storage.from("job-cvs").createSignedUrl(cv_path, 7 * 24 * 3600);
-      if (s?.signedUrl) cvLink = `<p><a href="${esc(s.signedUrl)}">Download CV</a> (link valid 7 days; also in admin → Job Applications)</p>`;
-    }
+    // No file link in the email: the CV opens only from the admin page, after sign-in.
+    const cvLink = cv_path ? `<p><a href="${ADMIN_CVS}">Open the CV in admin → Job Applications</a> (sign-in required)</p>` : "";
     const rows = [["Name", d.name], ["Phone", d.phone], ["WhatsApp", d.whatsapp], ["Email", d.email],
       ["Role", d.role], ["Skill level", d.skill_level], ["Experience (years)", d.experience_years],
       ["Qualification", d.qualification], ["Location", d.current_location], ["Message", d.message]]

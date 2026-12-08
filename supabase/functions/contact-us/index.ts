@@ -215,9 +215,10 @@ const handler = async (req: Request): Promise<Response> => {
     // One automatic reply per email address per day, so the form can't be used to spam anyone.
     const { count: recent } = await supabaseAdmin.from("contact_submissions").select("id", { count: "exact", head: true })
       .ilike("email", formData.email).gte("created_at", new Date(Date.now() - 864e5).toISOString());
-    const confirmation = (recent ?? 0) <= 1
-      ? await sendCustomerConfirmation({ to: formData.email, name: formData.name, kind: formData.inquiryType })
-      : { status: "skipped" };
+    // The outcome stays server-side so the reply never reveals whether an address enquired before.
+    if ((recent ?? 0) <= 1) {
+      await sendCustomerConfirmation({ to: formData.email, name: formData.name, kind: formData.inquiryType });
+    }
 
     if (emailResponse.status === "accepted") {
       await supabaseAdmin
@@ -232,7 +233,6 @@ const handler = async (req: Request): Promise<Response> => {
         message: "Contact form submitted successfully",
         id: inserted.id,
         alert_status: emailResponse.status,
-        confirmation_status: confirmation.status,
       }),
       {
         status: 200,

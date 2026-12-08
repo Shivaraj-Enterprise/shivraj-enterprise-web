@@ -8,8 +8,6 @@ const corsHeaders = {
 };
 
 const BUCKET = "article-images";
-// 10-year signed URL (~315M seconds)
-const SIGNED_URL_TTL = 60 * 60 * 24 * 365 * 10;
 
 type Aspect =
   | "1:1"
@@ -175,31 +173,16 @@ Deno.serve(async (req) => {
       .eq("section_key", section_key)
       .maybeSingle();
 
-    const now = Date.now();
-    if (existing?.image_url) {
-      const stillValid =
-        !existing.url_expires_at || new Date(existing.url_expires_at).getTime() - now > 60_000;
-      if (stillValid) {
-        return new Response(JSON.stringify({ url: existing.image_url, cached: true }), {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
+    // Pictures are served by blog-image, which re-checks publication on every request.
+    const publicUrl = `${Deno.env.get("SUPABASE_URL")}/functions/v1/blog-image?slug=${encodeURIComponent(slug)}&section=${encodeURIComponent(section_key)}`;
+    if (existing?.storage_path) {
+      if (existing.image_url !== publicUrl) {
+        await supabase.from("article_images").update({ image_url: publicUrl, url_expires_at: null })
+          .eq("slug", slug).eq("section_key", section_key);
       }
-      // Refresh signed URL
-      const { data: signed, error: signErr } = await supabase.storage
-        .from(BUCKET)
-        .createSignedUrl(existing.storage_path, SIGNED_URL_TTL);
-      if (!signErr && signed?.signedUrl) {
-        const expires_at = new Date(now + SIGNED_URL_TTL * 1000).toISOString();
-        await supabase
-          .from("article_images")
-          .update({ image_url: signed.signedUrl, url_expires_at: expires_at })
-          .eq("slug", slug)
-          .eq("section_key", section_key);
-        return new Response(
-          JSON.stringify({ url: signed.signedUrl, cached: true, refreshed: true }),
-          { headers: { ...corsHeaders, "Content-Type": "application/json" } },
-        );
-      }
+      return new Response(JSON.stringify({ url: publicUrl, cached: true }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     // New (paid) generations are admin-only. Visitors only receive cached images.
@@ -245,14 +228,6 @@ Deno.serve(async (req) => {
       .upload(storage_path, bytes, { contentType, upsert: true });
     if (upErr) throw new Error(`Upload failed: ${upErr.message}`);
 
-    // 4) Sign
-    const { data: signed, error: signErr } = await supabase.storage
-      .from(BUCKET)
-      .createSignedUrl(storage_path, SIGNED_URL_TTL);
-    if (signErr || !signed?.signedUrl) throw new Error(`Signing failed: ${signErr?.message}`);
-
-    const expires_at = new Date(now + SIGNED_URL_TTL * 1000).toISOString();
-
     // 5) Cache row
     await supabase.from("article_images").upsert(
       {
@@ -261,13 +236,13 @@ Deno.serve(async (req) => {
         prompt,
         aspect_ratio,
         storage_path,
-        image_url: signed.signedUrl,
-        url_expires_at: expires_at,
+        image_url: publicUrl,
+        url_expires_at: null,
       },
       { onConflict: "slug,section_key" },
     );
 
-    return new Response(JSON.stringify({ url: signed.signedUrl, cached: false }), {
+    return new Response(JSON.stringify({ url: publicUrl, cached: false }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {

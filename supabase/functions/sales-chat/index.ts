@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { SITE_KNOWLEDGE } from "../_shared/site-knowledge.ts";
+import { signReply, verifiedTurns } from "./turns.ts";
 
 
 const corsHeaders = {
@@ -226,6 +227,8 @@ const HANDOFF_TOOL = {
   },
 };
 
+const SIGN_KEY = Deno.env.get("INTERNAL_FUNCTION_SECRET") || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
@@ -237,11 +240,8 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Only accept user/assistant text turns from the caller; system instructions are server-owned.
-    const messages = rawMessages
-      .filter((m: any) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-      .slice(-30)
-      .map((m: any) => ({ role: m.role, content: String(m.content).slice(0, 4000) }));
+    // Visitor turns only, plus assistant replies that carry this function's own signature.
+    const messages = await verifiedTurns(rawMessages, SIGN_KEY);
     if (messages.length === 0) {
       return new Response(JSON.stringify({ error: "messages required" }), {
         status: 400,
@@ -355,7 +355,8 @@ Deno.serve(async (req) => {
     }
 
     const reply = msg?.content ?? "Sorry, I couldn't generate a response. Please call us at +91 99984 98311.";
-    return new Response(JSON.stringify({ reply, toolResults, handoff }), {
+    const sig = await signReply(reply, SIGN_KEY);
+    return new Response(JSON.stringify({ reply, sig, toolResults, handoff }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {

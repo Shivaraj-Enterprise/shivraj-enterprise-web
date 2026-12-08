@@ -1,0 +1,1 @@
+- Blog covers and article illustrations are served by the `blog-image` function, which re-checks publication per request; never store or return signed storage links for them, so unpublishing takes effect immediately.

@@ -7,6 +7,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const ADMIN_CVS = "https://shivraj-enterprise.lovable.app/admin/job-applications";
 const RECIPIENT = "shivrajenterprise1234@gmail.com";
 const FROM = "Shivraj Reports <onboarding@resend.dev>";
 
@@ -65,13 +66,9 @@ Deno.serve(async (req) => {
       readAll("leads", leadColumns.join(",")),
     ]);
     const { profiles, chats, other } = splitLeads(leads);
-    const cvFailures: string[] = [];
-    // Private CVs stay private; each report provides a seven-day download link.
+    // Private CVs stay private: the report points to the admin page, which needs sign-in.
     for (const job of jobs) {
-      if (typeof job.cv_path !== "string" || !job.cv_path) continue;
-      const { data, error } = await supabase.storage.from("job-cvs").createSignedUrl(job.cv_path, 7 * 24 * 60 * 60);
-      if (error) cvFailures.push(String(job.id));
-      else job.cv_download_url = data?.signedUrl ?? "";
+      if (typeof job.cv_path === "string" && job.cv_path) job.cv_download_url = ADMIN_CVS;
     }
     const attachments = [
       attachment(`contact_enquiries_${from}.csv`, contacts, contactColumns),
@@ -103,8 +100,7 @@ Deno.serve(async (req) => {
       <p><strong>Jobs by skill level:</strong> ${breakdown(jobs, "skill_level")}</p>
       <p>The attached spreadsheets contain all saved form details, manpower requirements, notes and recorded AI conversations.</p>
       <p>Company-profile figures count submitted download requests, not confirmed file downloads. AI figures include saved leads only, not every chat visitor. Counts are submissions, not unique people.</p>
-      <p>CV download links expire seven days after this report. CV files remain available in the owner job-applications page.</p>
-      ${cvFailures.length ? `<p>CV links could not be created for ${cvFailures.length} applications. Use the owner job-applications page.</p>` : ""}
+      <p>CV files open from the owner job-applications page after sign-in: <a href="${ADMIN_CVS}">${ADMIN_CVS}</a></p>
       <p>Monthly cycle: the 1st of each month at 8:30 a.m. India time, covering the previous calendar month.</p>
     `;
 

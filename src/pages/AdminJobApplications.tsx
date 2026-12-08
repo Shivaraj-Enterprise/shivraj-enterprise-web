@@ -43,10 +43,20 @@ const List = () => {
   const openCv = async (p: string) => {
     const tab = window.open("about:blank", "_blank");
     if (tab) tab.opener = null;
-    const { data, error } = await supabase.storage.from("job-cvs").createSignedUrl(p, 300);
-    if (error || !data?.signedUrl) { tab?.close(); toast.error("Could not open this CV"); return; }
-    if (tab) tab.location.href = data.signedUrl;
-    else toast.error("Allow pop-ups to open the private CV");
+    // Fetched with the admin's own session, so no shareable link to the file ever exists.
+    const { data, error } = await supabase.storage.from("job-cvs").download(p);
+    if (error || !data) { tab?.close(); toast.error("Could not open this CV"); return; }
+    const url = URL.createObjectURL(data);
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    if (data.type === "application/pdf" || data.type.startsWith("image/")) {
+      if (tab) tab.location.href = url;
+      else toast.error("Allow pop-ups to open the private CV");
+      return;
+    }
+    tab?.close();
+    const a = document.createElement("a");
+    a.href = url; a.download = p.split("/").pop() ?? "cv";
+    document.body.appendChild(a); a.click(); a.remove();
   };
   const shown = rows.filter(r => candidateMatches(r, q, level, role));
   return (

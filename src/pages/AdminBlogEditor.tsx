@@ -14,6 +14,8 @@ import AdminGate from "@/components/admin/AdminGate";
 import RichTextEditor from "@/components/blog/RichTextEditor";
 
 const BUCKET = "blog-assets";
+// Covers are served by the blog-image function, which only shows them while the post is published.
+const COVER_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/blog-image?cover=`;
 const slugify = (s: string) =>
   s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").slice(0, 80);
 
@@ -39,6 +41,7 @@ const AdminBlogEditor = () => {
   const [learnQs, setLearnQs] = useState<string[]>(["", "", ""]);
   const [content, setContent] = useState("");
   const [cover, setCover] = useState<string | null>(null);
+  const [coverPreview, setCoverPreview] = useState<string | null>(null);
   const [published, setPublished] = useState(false);
   const [publishedAt, setPublishedAt] = useState<string>("");
   const [allTags, setAllTags] = useState<Tag[]>([]);
@@ -77,6 +80,17 @@ const AdminBlogEditor = () => {
     })();
   }, [auth.isAdmin, id, isNew]);
 
+  // Drafts are not public, so the editor loads its preview with the admin's own session.
+  useEffect(() => {
+    if (!cover) return setCoverPreview(null);
+    if (!cover.startsWith(COVER_URL)) return setCoverPreview(cover);
+    let stale = false;
+    supabase.storage.from(BUCKET).download(cover.slice(COVER_URL.length)).then(({ data }) => {
+      if (data && !stale) setCoverPreview((prev) => prev ?? URL.createObjectURL(data));
+    });
+    return () => { stale = true; };
+  }, [cover]);
+
   useEffect(() => {
     if (!slugTouched) setSlug(slugify(title));
   }, [title, slugTouched]);
@@ -87,12 +101,10 @@ const AdminBlogEditor = () => {
     const path = `covers/${Date.now()}-${slugify(file.name)}`;
     const { error } = await supabase.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
     if (error) { setUploading(false); return toast({ title: "Upload failed", description: error.message, variant: "destructive" }); }
-    const { data: signed } = await supabase.storage.from(BUCKET).createSignedUrl(path, 60 * 60 * 24 * 365 * 5);
     setUploading(false);
-    if (signed?.signedUrl) {
-      setCover(signed.signedUrl);
-      toast({ title: "Image uploaded" });
-    }
+    setCover(COVER_URL + path);
+    setCoverPreview(URL.createObjectURL(file));
+    toast({ title: "Image uploaded" });
   };
 
   const addTag = async () => {
@@ -202,7 +214,7 @@ const AdminBlogEditor = () => {
               <Label>Cover image</Label>
               {cover ? (
                 <div className="relative inline-block mt-1">
-                  <img src={cover} alt="Cover" className="max-h-48 rounded border" />
+                  <img src={coverPreview ?? undefined} alt="Cover" className="max-h-48 rounded border" />
                   <button type="button" onClick={() => setCover(null)} className="absolute -top-2 -right-2 bg-white rounded-full border p-1 shadow">
                     <X size={14} />
                   </button>

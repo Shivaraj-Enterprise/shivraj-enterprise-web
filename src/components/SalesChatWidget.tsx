@@ -40,7 +40,7 @@ const TYPING_PREVIEWS = [
   "Ask me anything.",
 ];
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; sig?: string };
 
 const STORAGE_KEY = "shivraj_sales_chat_v1";
 
@@ -200,13 +200,13 @@ const SalesChatWidget = () => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("sales-chat", {
-        body: { messages: nextMsgs.map((m) => ({ role: m.role, content: m.content })) },
+        body: { messages: nextMsgs.map((m) => ({ role: m.role, content: m.content, sig: m.sig })) },
       });
       if (error) throw error;
-      const payload = data as { reply?: string; handoff?: boolean };
+      const payload = data as { reply?: string; sig?: string; handoff?: boolean };
       const reply = payload?.reply ?? "Sorry, something went wrong. Please call +91 99984 98311.";
       if (payload?.handoff) setHandoff(true);
-      setMessages([...nextMsgs, { role: "assistant", content: reply }]);
+      setMessages([...nextMsgs, { role: "assistant", content: reply, sig: payload?.reply ? payload.sig : undefined }]);
     } catch (e) {
       console.error(e);
       setMessages([
