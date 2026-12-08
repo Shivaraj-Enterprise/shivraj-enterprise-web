@@ -7,7 +7,7 @@ export type CostInputs = {
 };
 
 export const DEFAULT_INPUTS: CostInputs = {
-  basic: 520, da: 200, overtime: true, workers: 1, days: 26,
+  basic: 452, da: 72.50, overtime: true, workers: 1, days: 26,
   leave: 5, pf: 13, esic: 3.25, bonus: 8.33, service: 12, cgst: 9, sgst: 9,
   customCharges: [],
 };
