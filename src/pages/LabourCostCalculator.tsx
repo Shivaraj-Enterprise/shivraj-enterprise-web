@@ -258,7 +258,7 @@ const LabourCostCalculator = () => {
            <div className="calc-panel calc-reveal calc-delay-2 bg-card/90 backdrop-blur-md rounded-xl border border-shivraj-100 p-5 print-breakdown">
             <h2 className="font-bold text-shivraj-800 mb-3">Where the money goes</h2>
             {r.daily > 0 && (
-              <div className="mx-auto mb-4 w-56 print:hidden" aria-hidden="true">
+              <div className="mx-auto mb-4 w-56 print:block print:my-3" aria-hidden="true">
                 <PieChart data={parts.map((p) => ({ label: p.label, value: Math.max(p.v, 0), color: p.color }))} innerRadius={70} padAngle={0.02} cornerRadius={4}>
                   {parts.map((p, i) => <PieSlice key={p.label} index={i} hoverEffect="grow" />)}
                   <PieCenter defaultLabel="Per day" />

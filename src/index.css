@@ -454,8 +454,15 @@
     box-shadow: none !important;
     perspective: none !important;
     text-shadow: none !important;
-    transform: none !important;
     transition: none !important;
+  }
+
+  /* Keep SVG positioning intact while removing page motion for printing. */
+  .calculator-page,
+  .calculator-page :not(svg):not(svg *),
+  .calculator-page *::before,
+  .calculator-page *::after {
+    transform: none !important;
   }
 
   .print-report-header {
