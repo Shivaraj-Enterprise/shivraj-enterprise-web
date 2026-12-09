@@ -258,20 +258,19 @@ const LabourCostCalculator = () => {
            <div className="calc-panel calc-reveal calc-delay-2 bg-card/90 backdrop-blur-md rounded-xl border border-shivraj-100 p-5 print-breakdown">
             <h2 className="font-bold text-shivraj-800 mb-3">Where the money goes</h2>
             {r.daily > 0 && (
-              <div className="mx-auto mb-4 w-56 print:block print:my-3" aria-hidden="true">
+              <div className="mx-auto mb-6 w-56 aspect-square print:block print:my-4" aria-hidden="true">
                 <PieChart data={parts.map((p) => ({ label: p.label, value: Math.max(p.v, 0), color: p.color }))} innerRadius={70} padAngle={0.02} cornerRadius={4}>
                   {parts.map((p, i) => <PieSlice key={p.label} index={i} hoverEffect="grow" />)}
                   <PieCenter defaultLabel="Per day" />
                 </PieChart>
               </div>
             )}
-            <div className="flex h-4 rounded-full overflow-hidden" role="img" aria-label="Cost breakdown bar">
-               {parts.map((p) => <div key={p.label} className={`${p.cls} calc-cost-segment`} style={{ width: `${r.daily ? (p.v / r.daily) * 100 : 0}%` }} />)}
-            </div>
-            <div className="flex flex-wrap gap-4 mt-3 text-sm">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-2 text-sm print:grid-cols-4" aria-label="Cost breakdown percentages">
               {parts.map((p) => (
-                <span key={p.label} className="flex items-center gap-2">
-                  <span className={`w-3 h-3 rounded-sm ${p.cls}`} /> {p.label}: {r.daily ? ((p.v / r.daily) * 100).toFixed(1) : 0}%
+                <span key={p.label} className="grid grid-cols-[auto_minmax(0,1fr)] sm:flex min-w-0 items-center gap-x-2 gap-y-1 rounded-md bg-shivraj-50/50 px-3 py-2 text-shivraj-900 print:flex print:px-2">
+                  <span className={`w-2.5 h-2.5 shrink-0 rounded-sm ${p.cls}`} aria-hidden="true" />
+                  <span className="min-w-0 flex-1">{p.label}</span>
+                  <span className="col-start-2 shrink-0 font-semibold tabular-nums">{r.daily ? ((p.v / r.daily) * 100).toFixed(1) : 0}%</span>
                 </span>
               ))}
             </div>
