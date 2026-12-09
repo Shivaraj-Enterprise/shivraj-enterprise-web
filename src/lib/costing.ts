@@ -1,5 +1,18 @@
 export type CustomCharge = { name: string; amount: number };
 
+export const WAGE_SKILLS = ["Unskilled", "Semi-Skilled", "Skilled"] as const;
+export const WAGE_ZONES = ["Zone I", "Zone II"] as const;
+export type WageSkill = typeof WAGE_SKILLS[number];
+export type WageZone = typeof WAGE_ZONES[number];
+const WAGE_BASICS: Record<WageSkill, Record<WageZone, number>> = {
+  Unskilled: { "Zone I": 452, "Zone II": 441 },
+  "Semi-Skilled": { "Zone I": 462, "Zone II": 452 },
+  Skilled: { "Zone I": 474, "Zone II": 462 },
+};
+export const wagePreset = (skill: WageSkill, zone: WageZone) => ({
+  basic: WAGE_BASICS[skill][zone], da: 72.5,
+});
+
 export type CostInputs = {
   basic: number; da: number; overtime: boolean; workers: number; days: number;
   leave: number; pf: number; esic: number; bonus: number; service: number; cgst: number; sgst: number;
@@ -7,7 +20,7 @@ export type CostInputs = {
 };
 
 export const DEFAULT_INPUTS: CostInputs = {
-  basic: 452, da: 72.50, overtime: true, workers: 1, days: 26,
+  basic: 452, da: 72.50, overtime: false, workers: 1, days: 26,
   leave: 5, pf: 13, esic: 3.25, bonus: 8.33, service: 12, cgst: 9, sgst: 9,
   customCharges: [],
 };

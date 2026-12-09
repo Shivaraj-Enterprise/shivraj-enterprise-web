@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Calculator, RotateCcw, Printer, Info, ChevronDown, MessageCircle, Phone, Plus, X } from "lucide-react";
-import { calculateCost, CostInputs, CustomCharge, DEFAULT_INPUTS, inr } from "@/lib/costing";
+import { calculateCost, CostInputs, CustomCharge, DEFAULT_INPUTS, inr, wagePreset, WAGE_SKILLS, WAGE_ZONES, WageSkill, WageZone } from "@/lib/costing";
 import { quoteEnquiry, whatsappEnquiry } from "@/lib/enquiryLinks";
 
 import { PieChart } from "@/components/charts/pie-chart";
@@ -70,6 +70,15 @@ const Section = ({ title }: { title: string }) => (
 
 const LabourCostCalculator = () => {
   const [inp, setInp] = useState<CostInputs>(DEFAULT_INPUTS);
+  const [skill, setSkill] = useState<WageSkill>("Unskilled");
+  const [zone, setZone] = useState<WageZone>("Zone I");
+  const preset = wagePreset(skill, zone);
+  const matchesPreset = inp.basic === preset.basic && inp.da === preset.da;
+  const selectPreset = (nextSkill: WageSkill, nextZone: WageZone) => {
+    setSkill(nextSkill);
+    setZone(nextZone);
+    setInp((current) => ({ ...current, ...wagePreset(nextSkill, nextZone) }));
+  };
   const [adv, setAdv] = useState(false);
   const r = useMemo(() => calculateCost(inp), [inp]);
   const customCharges = inp.customCharges ?? [];
@@ -130,6 +139,26 @@ const LabourCostCalculator = () => {
         <aside className="calc-panel calc-reveal bg-card/90 backdrop-blur-md rounded-xl border border-shivraj-100 shadow-sm p-5 h-fit lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:overscroll-contain print:hidden">
           <h2 className="text-xl font-bold text-shivraj-800 mb-4">1. Enter your details</h2>
           <div className="space-y-4">
+            <fieldset className="space-y-2 min-w-0">
+              <legend className="text-sm font-medium text-shivraj-800 mb-2">Skill level</legend>
+              <div className="grid grid-cols-3 gap-1" role="group" aria-label="Skill level">
+                {WAGE_SKILLS.map((option) => (
+                  <Button key={option} type="button" size="sm"
+                    variant={skill === option && matchesPreset ? "default" : "outline"}
+                    aria-pressed={skill === option && matchesPreset}
+                    className="min-w-0 px-1 text-xs"
+                    onClick={() => selectPreset(option, zone)}>{option}</Button>
+                ))}
+              </div>
+              <div className="grid grid-cols-2 gap-1" role="group" aria-label="Wage zone">
+                {WAGE_ZONES.map((option) => (
+                  <Button key={option} type="button" size="sm"
+                    variant={zone === option ? "default" : "outline"}
+                    aria-pressed={zone === option}
+                    onClick={() => selectPreset(skill, option)}>{option}</Button>
+                ))}
+              </div>
+            </fieldset>
             <NumField id="basic" label="Basic salary per day" value={inp.basic} onChange={set("basic")} suffix="₹" />
             <NumField id="da" label="Dearness Allowance per day" value={inp.da} onChange={set("da")} suffix="₹" />
             <div className="flex items-center gap-2">
@@ -182,7 +211,11 @@ const LabourCostCalculator = () => {
               </div>
             )}
             <div className="flex gap-2 pt-2">
-              <Button variant="outline" className="flex-1" onClick={() => setInp(DEFAULT_INPUTS)}><RotateCcw size={16} className="mr-1" /> Reset</Button>
+              <Button variant="outline" className="flex-1" onClick={() => {
+                setInp(DEFAULT_INPUTS);
+                setSkill("Unskilled");
+                setZone("Zone I");
+              }}><RotateCcw size={16} className="mr-1" /> Reset</Button>
               <Button variant="outline" className="flex-1" onClick={() => window.print()}><Printer size={16} className="mr-1" /> Print / PDF</Button>
             </div>
           </div>
