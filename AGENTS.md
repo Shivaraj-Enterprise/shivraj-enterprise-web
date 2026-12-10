@@ -1,4 +1,5 @@
 # Project Architecture Rules
+- Preserve platform-managed migration history; never delete its files.
 - Weekly article topic rules live in `supabase/functions/auto-generate-article/AGENTS.md`.
 - Monthly reports aggregate contact enquiries, job applications, and source-labelled leads using Indian calendar-month boundaries; keep exports paginated and spreadsheet-safe, and point CV references at the sign-in-protected admin page instead of file links, so reports never carry a shareable link to a private CV.
 

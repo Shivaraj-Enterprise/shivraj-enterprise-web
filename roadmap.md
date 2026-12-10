@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Cleanup Phase 2: remove unused Drizzle configuration, blank schema and dependencies; retain protected migration history and leave the hosted database unchanged.
 - [x] Cleanup Phase 1: remove unused root build assets and static-file copies; preserve served files and move unique local design guidance into docs/reference.
 - [x] Calculator: add six skill/zone wage presets with editable rates and overtime unchecked by default; verify selections and reset.
 - [x] Apply and test strict Local → National → Local → International weekly article rotation across month boundaries.
