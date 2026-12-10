@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/Layout";
-import TextType from "@/components/TextType";
+import TextType from "@/components/reactbits/TextType";
 import PostCard from "@/components/blog/PostCard";
 import { useBlogPosts } from "@/hooks/useBlogPosts";
 import logo from "@/assets/logo.webp";

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { Briefcase, Mail, MessageSquare, Phone, Download, Upload, ShieldCheck, TrendingUp, HardHat, IndianRupee, CheckCircle2 } from "lucide-react";
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/use-toast";
+import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { jobRoles, SkillLevel } from "@/data/jobRoles";
 import { Checkbox } from "@/components/ui/checkbox";
