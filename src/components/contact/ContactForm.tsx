@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
 import { Form } from "@/components/ui/form";
 import { motion } from "framer-motion";
-import { ContactFormData } from "@/models/ContactSubmission";
-import { submitContactForm } from "@/services/contactService";
+import type { ContactFormData } from "./types";
+import { submitContactForm } from "./contactService";
 import { 
   NameField, 
   EmailField, 

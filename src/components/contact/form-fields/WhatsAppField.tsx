@@ -18,7 +18,7 @@ import {
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UseFormReturn } from "react-hook-form";
-import { CountryCode, ContactFormData } from "@/models/ContactSubmission";
+import type { CountryCode } from "../types";
 import { Checkbox } from "@/components/ui/checkbox";
 
 // Common country codes

@@ -1,4 +1,4 @@
-import { ContactFormData, ContactSubmission } from "../models/ContactSubmission";
+import type { ContactFormData, ContactSubmission } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 
 export const submitContactForm = async (formData: ContactFormData): Promise<ContactSubmission> => {
@@ -23,6 +23,3 @@ export const submitContactForm = async (formData: ContactFormData): Promise<Cont
   }
 };
 
-export const getContactSubmissions = async (): Promise<ContactSubmission[]> => {
-  return [];
-};
