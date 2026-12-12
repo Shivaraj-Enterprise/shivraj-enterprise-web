@@ -1,0 +1,1 @@
+- Public cache hits are read-only and return publication-checked blog-image URLs without changing article_images metadata; only authenticated admin generation may write image rows.

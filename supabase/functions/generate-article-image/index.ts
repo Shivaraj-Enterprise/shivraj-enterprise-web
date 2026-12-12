@@ -168,7 +168,7 @@ Deno.serve(async (req) => {
     // 1) Cache lookup
     const { data: existing } = await supabase
       .from("article_images")
-      .select("storage_path, image_url, url_expires_at")
+      .select("storage_path")
       .eq("slug", slug)
       .eq("section_key", section_key)
       .maybeSingle();
@@ -176,10 +176,7 @@ Deno.serve(async (req) => {
     // Pictures are served by blog-image, which re-checks publication on every request.
     const publicUrl = `${Deno.env.get("SUPABASE_URL")}/functions/v1/blog-image?slug=${encodeURIComponent(slug)}&section=${encodeURIComponent(section_key)}`;
     if (existing?.storage_path) {
-      if (existing.image_url !== publicUrl) {
-        await supabase.from("article_images").update({ image_url: publicUrl, url_expires_at: null })
-          .eq("slug", slug).eq("section_key", section_key);
-      }
+      // Public cache reads must never rewrite protected image metadata.
       return new Response(JSON.stringify({ url: publicUrl, cached: true }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
