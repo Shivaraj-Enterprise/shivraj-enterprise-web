@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { sendLeadAlert } from "../_shared/lead-alert.ts";
+import { sendOwnerWhatsAppAlert } from "./whatsapp-alert.ts";
 import { sendCustomerConfirmation } from "../_shared/gmail.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
@@ -230,6 +231,13 @@ const handler = async (req: Request): Promise<Response> => {
       html: emailHtml,
       replyTo: formData.email,
     });
+
+    // WhatsApp never controls whether a saved enquiry succeeds or whether email is sent.
+    const whatsappAlert = await sendOwnerWhatsAppAlert({
+      id: inserted.id, name: formData.name, phone: formData.phone,
+      inquiryType: inquiryTypeLabels[formData.inquiryType],
+    });
+    console.info("Owner WhatsApp alert:", whatsappAlert.status);
 
     // One automatic reply per email address per day, so the form can't be used to spam anyone.
     // Claimed in its own table by a keyed fingerprint, so saved enquiries are never looked up by a visitor-typed address.
