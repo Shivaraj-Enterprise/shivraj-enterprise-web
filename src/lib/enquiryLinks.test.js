@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { REVIEW_URL, quoteEnquiry, serviceEnquiry, whatsappEnquiry } from "./enquiryLinks";
+import { REVIEW_URL, REVIEW_SHARE_URL, REVIEW_PATH, reviewRequest, quoteEnquiry, serviceEnquiry, whatsappEnquiry } from "./enquiryLinks";
 
 describe("industrial enquiry context", () => {
   it("preserves the exact service and location in WhatsApp", () => {
@@ -14,5 +14,10 @@ describe("industrial enquiry context", () => {
   });
   it("requests reviews for the managed company listing", () => {
     expect(new URL(REVIEW_URL).searchParams.get("placeid")).toBe("ChIJxWwqylXP4DsRZgmbPfacN6M");
+  });
+  it("shares the published short review link", () => {
+    expect(REVIEW_SHARE_URL).toBe("https://shivraj-enterprise.lovable.app/review");
+    expect(new URL(REVIEW_SHARE_URL).pathname).toBe(REVIEW_PATH);
+    expect(reviewRequest).toContain(REVIEW_SHARE_URL);
   });
 });

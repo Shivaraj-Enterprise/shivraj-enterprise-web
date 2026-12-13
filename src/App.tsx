@@ -10,6 +10,8 @@ import AdminSocialStudio from "./pages/AdminSocialStudio";
 import About from "./pages/About";
 import Services from "./pages/Services";
 import Contact from "./pages/Contact";
+import Review from "./pages/Review";
+import ReviewCard from "./pages/ReviewCard";
 import Terms from "./pages/Terms";
 import Locations from "./pages/Locations";
 import Blog from "./pages/Blog";
@@ -55,6 +57,8 @@ const App = () => (
               <Route key={p.slug} path={`/services/${p.slug}`} element={<ServiceDetail slug={p.slug} />} />
             ))}
             <Route path="/contact" element={<Contact />} />
+            <Route path="/review" element={<Review />} />
+            <Route path="/review-card" element={<ReviewCard />} />
             <Route path="/careers" element={<Careers />} />
             <Route path="/admin/job-applications" element={<AdminJobApplications />} />
             <Route path="/terms" element={<Terms />} />

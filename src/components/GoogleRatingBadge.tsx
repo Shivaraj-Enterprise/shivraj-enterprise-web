@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
+export { REVIEW_URL as GOOGLE_REVIEW_URL } from "@/lib/enquiryLinks";
 
 export const GOOGLE_MAPS_URL = "https://maps.google.com/maps?cid=11761041533310798182";
-export const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJxWwqylXP4DsRZgmbPfacN6M";
 
 const GoogleRatingBadge = () => (
   <a

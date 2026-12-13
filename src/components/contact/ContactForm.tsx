@@ -12,6 +12,8 @@ import { Form } from "@/components/ui/form";
 import { motion } from "framer-motion";
 import type { ContactFormData } from "./types";
 import { submitContactForm } from "./contactService";
+import ReviewPrompt from "./ReviewPrompt";
+import { shouldOfferReview } from "./reviewEligibility";
 import { 
   NameField, 
   EmailField, 
@@ -43,6 +45,7 @@ type FormValues = z.infer<typeof formSchema>;
 
 const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showReviewPrompt, setShowReviewPrompt] = useState(false);
   const [params] = useSearchParams();
   
   // Initialize form with react-hook-form
@@ -60,6 +63,7 @@ const ContactForm = () => {
   
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
+    setShowReviewPrompt(false);
 
     try {
       // Create a properly typed ContactFormData object
@@ -74,6 +78,7 @@ const ContactForm = () => {
       
       // Submit form data and forward to WhatsApp (handled in the service)
       await submitContactForm(contactData);
+      setShowReviewPrompt(shouldOfferReview(data.inquiryType));
       pushDataLayer("contact_enquiry_submitted", { inquiry_type: data.inquiryType });
       
       toast({
@@ -103,6 +108,7 @@ const ContactForm = () => {
     >
       <div className="bg-white p-8 rounded-lg shadow-md border border-gray-100">
         <h2 className="text-2xl font-bold text-shivraj-800 mb-6">Send Us a Message</h2>
+        {showReviewPrompt && <ReviewPrompt />}
         
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
