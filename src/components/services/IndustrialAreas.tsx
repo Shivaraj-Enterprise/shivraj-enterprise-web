@@ -2,14 +2,8 @@ import { Link } from "react-router-dom";
 import { MapPin, Calculator, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { serviceEnquiry, whatsappEnquiry } from "@/lib/enquiryLinks";
+import { areas } from "@/data/industrialAreas";
 
-const areas = [
-  ["Vapi GIDC", "Chemical, pharmaceutical and engineering plants: discuss role screening, shift coverage and statutory documentation for your site."],
-  ["Sarigam GIDC", "Factory support requirements: discuss helpers, packing staff and industrial housekeeping alongside your production schedule."],
-  ["Umbergaon", "Manufacturing and warehouse requirements: specify loading tasks, skill level and day or night shifts for an accurate staffing enquiry."],
-  ["Silvassa", "Industrial operations: share worker numbers, site induction requirements and the applicable wage jurisdiction before finalising deployment."],
-  ["Daman", "Plant and warehouse staffing: confirm work location, shift hours and contractor responsibilities for your industrial site."],
-];
 
 export default function IndustrialAreas({ service = "Industrial Manpower" }: { service?: string }) {
   return <section className="py-12 border-y border-shivraj-100 bg-shivraj-50">
