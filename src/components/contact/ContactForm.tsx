@@ -20,6 +20,7 @@ import {
   PhoneField, 
   WhatsAppField,
   InquiryTypeField, 
+  FactoryAddressField,
   MessageField 
 } from "./form-fields";
 
@@ -38,6 +39,7 @@ const formSchema = z.object({
     }),
   whatsapp: z.string().optional(),
   inquiryType: z.enum(["service", "job", "quote", "other"]),
+  factoryAddress: z.string().trim().max(200, "Address must be 200 characters or fewer").optional(),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
@@ -57,6 +59,7 @@ const ContactForm = () => {
       phone: "+91 ",
       whatsapp: "",
       inquiryType: params.get("inquiry") === "quote" ? "quote" : "service",
+      factoryAddress: "",
       message: (params.get("message") ?? "").slice(0, 2000),
     },
   });
@@ -74,6 +77,7 @@ const ContactForm = () => {
         whatsapp: data.whatsapp,
         inquiryType: data.inquiryType,
         message: data.message,
+        factoryAddress: data.inquiryType === "job" ? undefined : data.factoryAddress || undefined,
       };
       
       // Submit form data and forward to WhatsApp (handled in the service)
@@ -117,6 +121,7 @@ const ContactForm = () => {
             <PhoneField form={form} />
             <WhatsAppField form={form} />
             <InquiryTypeField form={form} />
+            {form.watch("inquiryType") !== "job" && <FactoryAddressField form={form} />}
             <MessageField form={form} />
             
             <Button 

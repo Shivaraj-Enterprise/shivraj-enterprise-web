@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { sendLeadAlert } from "../_shared/lead-alert.ts";
 import { sendOwnerWhatsAppAlert } from "./whatsapp-alert.ts";
+import { cleanFactoryAddress, withFactoryAddress, routeFromOffice, MAX_FACTORY_ADDRESS } from "./factory-address.ts";
 import { sendCustomerConfirmation } from "../_shared/gmail.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 
@@ -41,6 +42,7 @@ interface ContactFormRequest {
   whatsapp?: string;
   inquiryType: "service" | "job" | "quote" | "other";
   message: string;
+  factoryAddress?: string;
 }
 
 const ALLOWED_INQUIRY_TYPES = ["service", "job", "quote", "other"] as const;
@@ -121,7 +123,8 @@ const handler = async (req: Request): Promise<Response> => {
       typeof formData.phone !== "string" ||
       typeof formData.message !== "string" ||
       typeof formData.inquiryType !== "string" ||
-      (formData.whatsapp !== undefined && typeof formData.whatsapp !== "string")
+      (formData.whatsapp !== undefined && typeof formData.whatsapp !== "string") ||
+      (formData.factoryAddress != null && typeof formData.factoryAddress !== "string")
     ) {
       return new Response(
         JSON.stringify({ error: "Invalid field types" }),
@@ -138,7 +141,8 @@ const handler = async (req: Request): Promise<Response> => {
       formData.email.length > 255 ||
       formData.phone.length > 30 ||
       (formData.whatsapp ?? "").length > 30 ||
-      formData.message.length > 2000
+      formData.message.length > 2000 ||
+      (formData.factoryAddress ?? "").length > MAX_FACTORY_ADDRESS
     ) {
       return new Response(
         JSON.stringify({ error: "One or more fields exceed maximum length" }),
@@ -178,6 +182,8 @@ const handler = async (req: Request): Promise<Response> => {
       other: "Other Inquiry",
     };
 
+    const factoryAddress = cleanFactoryAddress(formData.factoryAddress, formData.inquiryType);
+
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 5px;">
         <h1 style="color: #333; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">New Contact Form Submission</h1>
@@ -188,6 +194,7 @@ const handler = async (req: Request): Promise<Response> => {
           <p style="margin: 10px 0;"><strong>📞 Phone Number:</strong> ${esc(formData.phone)}</p>
           ${formData.whatsapp ? `<p style="margin: 10px 0;"><strong>💬 WhatsApp Number:</strong> ${esc(formData.whatsapp)}</p>` : ''}
           <p style="margin: 10px 0;"><strong>📌 Inquiry Type:</strong> ${esc(inquiryTypeLabels[formData.inquiryType])}</p>
+          ${factoryAddress ? `<p style="margin: 10px 0;"><strong>🏭 Factory Address:</strong> ${esc(factoryAddress)} — <a href="${esc(routeFromOffice(factoryAddress))}">View route from office</a></p>` : ''}
         </div>
 
         <div style="background-color: #f7f7f7; padding: 15px; border-radius: 4px; margin: 20px 0;">
@@ -211,7 +218,7 @@ const handler = async (req: Request): Promise<Response> => {
         phone: formData.phone,
         whatsapp: formData.whatsapp ?? null,
         inquiry_type: formData.inquiryType,
-        message: formData.message,
+        message: withFactoryAddress(formData.message, factoryAddress),
         ip_address: ip,
         user_agent: req.headers.get("user-agent"),
       })

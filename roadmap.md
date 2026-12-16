@@ -5,4 +5,5 @@
 - [x] Check redirects, submission states, QR downloads, print layout, and build output.
 - [x] Service zone map: no deployment timings shown (owner's choice).
 - [x] Interactive service zone map on Contact and Service Areas, with saved area pins and a fallback to the office map.
-- [ ] Factory address suggestions and distance estimate on enquiry forms (later phase, not started).
+- [x] Factory address box on the enquiry form, saved with the enquiry, with a free route link in the owner's email.
+- [ ] Google address suggestions and distance estimate: waiting on the owner's answer about possible Google charges (visitors do not sign in).

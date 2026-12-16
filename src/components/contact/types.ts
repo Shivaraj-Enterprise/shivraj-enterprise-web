@@ -17,6 +17,7 @@ export interface ContactFormData {
   whatsapp?: string; // Optional WhatsApp number
   inquiryType: 'service' | 'job' | 'quote' | 'other';
   message: string;
+  factoryAddress?: string; // Optional; where the workers are needed
 }
 
 export interface CountryCode {
