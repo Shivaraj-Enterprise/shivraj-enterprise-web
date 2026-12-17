@@ -6,4 +6,4 @@
 - [x] Service zone map: no deployment timings shown (owner's choice).
 - [x] Interactive service zone map on Contact and Service Areas, with saved area pins and a fallback to the office map.
 - [x] Factory address box on the enquiry form, saved with the enquiry, with a free route link in the owner's email.
-- [ ] Google address suggestions and distance estimate: waiting on the owner's answer about possible Google charges (visitors do not sign in).
+- [x] Google factory-address suggestions on the enquiry form, with delayed lookup, keyboard selection and typed-address fallback; distance estimate is not included.
