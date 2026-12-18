@@ -129,7 +129,22 @@ const CompanyProfileDownload = ({
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label htmlFor="cp-company">Company name</Label>
-            <Input id="cp-company" required maxLength={150} value={form.company} onChange={update("company")} placeholder="Your company name" />
+            <Input
+              id="cp-company"
+              name="organization"
+              autoComplete="organization"
+              autoCapitalize="words"
+              spellCheck={false}
+              aria-describedby="cp-company-help"
+              required
+              maxLength={150}
+              value={form.company}
+              onChange={update("company")}
+              placeholder="Your company name"
+            />
+            <p id="cp-company-help" className="text-xs text-muted-foreground">
+              Use your browser’s saved company details, if available, or type your company name.
+            </p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="cp-email">Email ID</Label>
