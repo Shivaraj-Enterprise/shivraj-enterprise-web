@@ -8,4 +8,4 @@
 - [x] Factory address box on the enquiry form, saved with the enquiry, with a free route link in the owner's email.
 - [x] Google factory-address suggestions on the enquiry form, with delayed lookup, keyboard selection and typed-address fallback; distance estimate is not included.
 - [x] Enable company-name browser autofill in the Company Profile download form without changing submission or PDF handling.
-- [ ] Google company-name suggestions: waiting for the owner to choose protected sign-in access or sign-in-free browser autofill only.
+- [x] Owner confirmed sign-in-free profile downloads with browser autofill or manual company-name entry; no Google company lookup.
