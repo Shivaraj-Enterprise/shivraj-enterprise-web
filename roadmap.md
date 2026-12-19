@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Strengthen natural blog writing and add a separate editorial reviewer with bounded rewrites and a publication gate.
+- [x] Test the editorial gate, deploy the updated generator and check build output.
 - [x] Add the direct /review link using the existing company Google listing.
 - [x] Add an optional honest-review prompt after successful contact and quote submissions.
 - [x] Add a printable review QR card and access from existing review tools.

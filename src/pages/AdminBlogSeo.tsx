@@ -58,6 +58,7 @@ const AdminBlogSeo = () => {
         body: { post_id: id },
       });
       if (error) throw error;
+      if (data?.ok !== true) throw new Error(data?.error ?? data?.skipped ?? "The article was not replaced.");
       toast({ title: "Re-generated", description: `New SEO score: ${(data as { seo_score?: number })?.seo_score ?? "?"}` });
       await load();
     } catch (e) {

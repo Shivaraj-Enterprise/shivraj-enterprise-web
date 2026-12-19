@@ -1,4 +1,5 @@
 # Weekly article rules
+- Automatic publication and manual replacement share a fail-closed editorial gate (natural writing 85+, SEO 80+, no unsupported claims, at most two revisions); save the review in the existing SEO report, never label its score proof of human authorship.
 - Enforce geographic rotation with a pure Indian-calendar-week selector and filter candidates before scoring; skip publication when the scheduled scope lacks fresh evidence, so AI scores and missed runs cannot change the sequence.
 - Validate AI topic suggestions individually; reject invalid scopes rather than guessing reach so one malformed suggestion cannot abort fresh discovery.
 - The weekly article reuses the latest Monday `growth_reports` snapshot (last 8 days: Search Console, Bing, Semrush, Google Business, local demand) via `auto-generate-article/growth-signals.ts`, falling back to free Search Console queries; buyer searches only steer topics backed by fresh seven-day news, stored evidence is re-checked for freshness, and signal failures never block publication, so no extra paid calls are made.

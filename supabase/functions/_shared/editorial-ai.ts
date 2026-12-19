@@ -1,5 +1,5 @@
 import type {} from "./generated/ai-gateway/models.d.ts";
-import { generateChatCompletion, GatewayError } from "npm:@lovable.dev/ai-gateway@0.1.13";
+import { generateChatCompletion, GatewayError } from "npm:@lovable.dev/ai-gateway@0.3.8";
 
 export class GatewayStop extends Error {
   constructor(public status: number, message: string) { super(message); }
