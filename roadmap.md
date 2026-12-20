@@ -12,6 +12,6 @@
 - [x] Enable company-name browser autofill in the Company Profile download form without changing submission or PDF handling.
 - [x] Owner confirmed sign-in-free profile downloads with browser autofill or manual company-name entry; no Google company lookup.
 
-- [ ] Synchronize both sitemaps with all current indexable pages and test coverage.
-- [ ] Deploy and verify the dynamic sitemap; publish the corrected static sitemap.
-- [ ] Remove the invalid Google sitemap submission and resubmit the corrected sitemap.
+- [x] Synchronize both sitemaps with all current indexable pages and test coverage.
+- [x] Deploy and verify the dynamic sitemap; publish the corrected static sitemap.
+- [x] Remove the invalid Google sitemap submission and resubmit the corrected sitemap; IndexNow accepted all 41 URLs.
