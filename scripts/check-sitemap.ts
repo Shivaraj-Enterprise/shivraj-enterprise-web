@@ -22,6 +22,7 @@ import { readFileSync } from "fs";
 import { resolve } from "path";
 
 const EXCLUDED_PREFIXES = ["/admin"];
+const EXCLUDED_PATHS = new Set(["/review", "/review-card"]);
 const APP_FILE = resolve("src/App.tsx");
 const SITEMAP_FILE = resolve("public/sitemap.xml");
 
@@ -34,7 +35,7 @@ function extractRoutes(source: string): string[] {
 }
 
 function isIndexable(path: string): boolean {
-  if (path === "*" || path.includes(":")) return false;
+  if (path === "*" || path.includes(":") || EXCLUDED_PATHS.has(path)) return false;
   return !EXCLUDED_PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
 }
 
@@ -57,7 +58,9 @@ const appSource = readFileSync(APP_FILE, "utf8");
 const sitemapSource = readFileSync(SITEMAP_FILE, "utf8");
 
 const allRoutes = extractRoutes(appSource);
-const publicRoutes = allRoutes.filter(isIndexable);
+const serviceSource = readFileSync(resolve("src/data/servicePages.ts"), "utf8");
+const serviceRoutes = [...serviceSource.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => `/services/${m[1]}`);
+const publicRoutes = [...allRoutes.filter(isIndexable), ...serviceRoutes];
 const sitemapPaths = new Set(extractSitemapPaths(sitemapSource));
 
 const missing = publicRoutes.filter((p) => {
@@ -65,6 +68,7 @@ const missing = publicRoutes.filter((p) => {
   return !sitemapPaths.has(norm);
 });
 const excluded = allRoutes.filter((p) => !isIndexable(p) && p !== "*");
+const forbidden = [...sitemapPaths].filter((p) => !isIndexable(p));
 
 console.log(`Routes discovered:  ${allRoutes.length}`);
 console.log(`Public/indexable:   ${publicRoutes.length}`);
@@ -72,9 +76,10 @@ console.log(`Sitemap entries:    ${sitemapPaths.size}`);
 console.log(`Excluded (dynamic/admin): ${excluded.length}`);
 if (excluded.length) console.log(`  ${excluded.join(", ")}`);
 
-if (missing.length) {
+if (missing.length || forbidden.length) {
   console.error("\n❌ Missing public routes in sitemap.xml:");
   for (const p of missing) console.error(`   - ${p}`);
+  for (const p of forbidden) console.error(`   - Non-indexable URL must be removed: ${p}`);
   console.error("\nAdd these to public/sitemap.xml (or the sitemap generator).");
   process.exit(1);
 }
