@@ -1,4 +1,7 @@
 # Current tasks
+- [ ] Publish the international manufacturing-safety article after the workspace AI credit block is resolved and Lovable Cloud is awake. First draft failed editorial review; replacement stopped during revision with `credit_hard_block_workspace`. Never bypass the review or retry while blocked.
+- [ ] After publication, attach the prepared private cover (`blog-assets/covers/international-industrial-workforce-dec-2026.webp`), check the article and LinkedIn outcome, and update/publish the static sitemap before resubmitting search engines. No article URL exists yet.
+- [x] Deploy protected manual editorial recovery with the existing freshness, international rotation, deduplication and quality gates; all 31 relevant tests and the function typecheck passed.
 - [x] Strengthen natural blog writing and add a separate editorial reviewer with bounded rewrites and a publication gate.
 - [x] Test the editorial gate, deploy the updated generator and check build output.
 - [x] Add the direct /review link using the existing company Google listing.

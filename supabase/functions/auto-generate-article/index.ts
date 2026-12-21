@@ -20,9 +20,14 @@ import { findTrends, pickBest, GatewayStop, normalize, type Topic } from "./tren
 import { localSearchInsights } from "../_shared/local-search.ts";
 import { isoWeek, weeklyPublicationState, type Scope } from "./topics.ts";
 import { discoveryPhrases, EMPTY_SIGNALS, growthSignals, type GrowthSignals } from "./growth-signals.ts";
+import { prepareManualTopic } from "./manual-topic.ts";
 
 type TopicInput = { keyword: string; angle: string; category: string; tags: string[]; sources?: NewsSource[]; searchPhrases?: string[] };
-const RequestBody = z.object({ post_id: z.string().uuid().optional(), force: z.boolean().optional(), research_only: z.boolean().optional() }).strict();
+const RequestBody = z.object({ post_id: z.string().uuid().optional(), force: z.boolean().optional(), research_only: z.boolean().optional(),
+  manual_topic: z.object({ keyword: z.string().min(3).max(200), angle: z.string().min(10).max(1000), category: z.string().min(1).max(80),
+    tags: z.array(z.string().min(1).max(80)).max(5), scope: z.enum(["local", "india", "global"]),
+    sources: z.array(z.object({ title: z.string().min(1).max(250), url: z.string().url().max(2000), date: z.string().min(1).max(80), description: z.string().min(1).max(4000) }).strict()).min(1).max(5) }).strict().optional(),
+}).strict();
 const ArticleOutput = z.object({ title: z.string().min(1), excerpt: z.string(), content_html: z.string().min(1), learn_questions: z.array(z.string()).optional() });
 
 function slugify(s: string): string {
@@ -332,9 +337,11 @@ Deno.serve(async (req) => {
       const { data: past } = await supabase.from("blog_topic_history").select("keyword, scope, created_at").eq("chosen", true);
       const existing = [...(posts ?? []).map((p) => p.title as string), ...(posts ?? []).map((p) => (p.slug as string).replace(/-/g, " ")), ...(past ?? []).map((p) => p.keyword as string)];
       signals = await loadGrowthSignals();
-      const candidates = await findTrends(new Date().toISOString().slice(0, 10), research, signals);
+      const candidates = body.manual_topic
+        ? [prepareManualTopic(body.manual_topic, existing)]
+        : await findTrends(new Date().toISOString().slice(0, 10), research, signals);
       // Search demand guides fresh discovery, but never replaces last-seven-days news research.
-      try {
+      if (!body.manual_topic) try {
         let phrases = discoveryPhrases(signals);
         if (!phrases.length) phrases = (await localSearchInsights()).queries.slice(0, 3).map(q => q.query);
         for (const phrase of phrases) {
