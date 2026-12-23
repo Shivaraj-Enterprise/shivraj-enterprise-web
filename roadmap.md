@@ -18,3 +18,4 @@
 - [x] Synchronize both sitemaps with all current indexable pages and test coverage.
 - [x] Deploy and verify the dynamic sitemap; publish the corrected static sitemap.
 - [x] Remove the invalid Google sitemap submission and resubmit the corrected sitemap; IndexNow accepted all 41 URLs.
+- [x] Build only the dedicated Vapi GIDC Phase 1 manpower page, link it from the existing Phase 1 card, and include it in both sitemaps; desktop, mobile, enquiry-link and FAQ checks passed.

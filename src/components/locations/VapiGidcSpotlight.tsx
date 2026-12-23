@@ -22,6 +22,7 @@ const ZONES = [
     industries: "Light engineering, fabrication, electrical assembly & tool rooms",
     roles: "Machine operators, lathe/milling helpers, fabrication assistants & workshop support.",
     enquiryArea: "Vapi GIDC Phase 1",
+    path: "/locations/vapi-gidc-phase-1",
   },
   {
     name: "Vapi GIDC Phase 2",
@@ -122,21 +123,32 @@ export default function VapiGidcSpotlight() {
                   <p className="text-sm font-medium text-foreground mb-1.5">{zone.industries}</p>
                   <p className="text-sm text-muted-foreground mb-5">{zone.roles}</p>
                 </div>
-                <Button
-                  asChild
-                  size="sm"
-                  variant="outline"
-                  className="w-full border-shivraj-200 text-shivraj-800 hover:bg-shivraj-50"
-                >
-                  <a
-                    href={whatsappEnquiry(serviceEnquiry("Factory Manpower", zone.enquiryArea))}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <div className="flex flex-col gap-2">
+                  {"path" in zone && (
+                    <Button
+                      asChild
+                      size="sm"
+                      className="w-full bg-shivraj-700 text-white hover:bg-shivraj-800"
+                    >
+                      <Link to={zone.path}>Explore {zone.shortLabel} Manpower</Link>
+                    </Button>
+                  )}
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="w-full border-shivraj-200 text-shivraj-800 hover:bg-shivraj-50"
                   >
-                    <MessageCircle size={15} className="mr-2" />
-                    WhatsApp for {zone.shortLabel}
-                  </a>
-                </Button>
+                    <a
+                      href={whatsappEnquiry(serviceEnquiry("Factory Manpower", zone.enquiryArea))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle size={15} className="mr-2" />
+                      WhatsApp for {zone.shortLabel}
+                    </a>
+                  </Button>
+                </div>
               </article>
             </Reveal>
           ))}

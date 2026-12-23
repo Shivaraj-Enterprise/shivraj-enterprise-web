@@ -14,6 +14,7 @@ import Review from "./pages/Review";
 import ReviewCard from "./pages/ReviewCard";
 import Terms from "./pages/Terms";
 import Locations from "./pages/Locations";
+import VapiGidcPhase1 from "./pages/VapiGidcPhase1";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import GstTdsGuide from "./pages/GstTdsGuide";
@@ -64,6 +65,7 @@ const App = () => (
             <Route path="/terms" element={<Terms />} />
             <Route path="/labour-cost-calculator" element={<LabourCostCalculator />} />
             <Route path="/locations" element={<Locations />} />
+            <Route path="/locations/vapi-gidc-phase-1" element={<VapiGidcPhase1 />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/gst-tds-manpower-supply-guide" element={<GstTdsGuide />} />
             <Route path="/blog/manpower-outsourcing-vs-in-house-hiring" element={<OutsourcingVsInHouse />} />
