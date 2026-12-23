@@ -9,6 +9,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import { Stagger, StaggerItem } from "@/components/motion";
 import IndustrialAreas from "@/components/services/IndustrialAreas";
 import WhatsAppQuickEnquiry from "@/components/services/WhatsAppQuickEnquiry";
+import VapiGidcSpotlight from "@/components/locations/VapiGidcSpotlight";
 import { serviceEnquiry, whatsappEnquiry } from "@/lib/enquiryLinks";
 
 const Locations = () => {
@@ -57,6 +58,8 @@ const Locations = () => {
           </p>
         </div>
       </section>
+
+      <VapiGidcSpotlight />
 
       <section className="section bg-shivraj-50">
         <div className="container mx-auto px-4">
