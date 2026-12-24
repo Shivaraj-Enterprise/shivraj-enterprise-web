@@ -32,6 +32,7 @@ const ZONES = [
     industries: "MSMEs, plastic injection moulding & corrugated box packaging",
     roles: "Moulding helpers, carton packing teams, machine feeders & warehouse dispatch staff.",
     enquiryArea: "Vapi GIDC Phase 2",
+    path: "/locations/vapi-gidc-phase-2",
   },
   {
     name: "Vapi GIDC Phase 3",
@@ -41,6 +42,7 @@ const ZONES = [
     industries: "Specialty chemicals, bulk drugs, pigments & pharma plants",
     roles: "PPE-trained helpers, reactor charging assistants, ETP support & 3-shift plant crews.",
     enquiryArea: "Vapi GIDC Phase 3",
+    path: "/locations/vapi-gidc-phase-3",
   },
   {
     name: "Vapi GIDC Phase 4",
