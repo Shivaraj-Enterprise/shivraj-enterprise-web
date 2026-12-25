@@ -12,7 +12,10 @@ import { quoteEnquiry, serviceEnquiry, whatsappEnquiry } from "@/lib/enquiryLink
 const SITE = "https://shivraj-enterprise.lovable.app";
 
 export interface LocationManpowerContent {
-  phase: 2 | 3;
+  phase?: 2 | 3 | 4;
+  area?: string;
+  slug?: string;
+  shortLabel?: string;
   description: string;
   introduction: string;
   heading: string;
@@ -29,8 +32,10 @@ export interface LocationManpowerContent {
 }
 
 export default function LocationManpowerPage({ content }: { content: LocationManpowerContent }) {
-  const area = `Vapi GIDC Phase ${content.phase}`;
-  const url = `${SITE}/locations/vapi-gidc-phase-${content.phase}`;
+  const area = content.area ?? `Vapi GIDC Phase ${content.phase}`;
+  const label = content.shortLabel ?? `Phase ${content.phase}`;
+  const path = `/locations/${content.slug ?? `vapi-gidc-phase-${content.phase}`}`;
+  const url = `${SITE}${path}`;
   const enquiry = serviceEnquiry("Factory Manpower", area);
   const schemas = [
     {
@@ -83,10 +88,10 @@ export default function LocationManpowerPage({ content }: { content: LocationMan
           <p className="mx-auto max-w-3xl text-lg leading-relaxed text-shivraj-100 md:text-xl">{content.introduction}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="bg-white text-shivraj-900 hover:bg-shivraj-50">
-              <Link to={quoteEnquiry(enquiry)}>Get a Phase {content.phase} Quote <ArrowRight size={18} className="ml-2" aria-hidden="true" /></Link>
+              <Link to={quoteEnquiry(enquiry)}>Get a {label} Quote <ArrowRight size={18} className="ml-2" aria-hidden="true" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white">
-              <a href={whatsappEnquiry(enquiry)} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} className="mr-2" aria-hidden="true" /> WhatsApp for Phase {content.phase}</a>
+              <a href={whatsappEnquiry(enquiry)} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} className="mr-2" aria-hidden="true" /> WhatsApp for {label}</a>
             </Button>
           </div>
           <p className="mt-8 text-sm text-shivraj-100">Production helpers · Stores &amp; dispatch · Housekeeping · Applicable PF &amp; ESIC records</p>
@@ -101,7 +106,7 @@ export default function LocationManpowerPage({ content }: { content: LocationMan
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">{content.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
           </Reveal>
           <div className="mt-14">
-            <h2 className="mb-6 text-2xl font-bold text-shivraj-800 md:text-3xl">Where a team can help in Phase {content.phase}</h2>
+            <h2 className="mb-6 text-2xl font-bold text-shivraj-800 md:text-3xl">Where a team can help in {label}</h2>
             <Stagger className="grid gap-5 md:grid-cols-2">
               {content.tasks.map(({ title, text }) => (
                 <StaggerItem key={title}><article className="h-full rounded-xl border border-shivraj-100 bg-shivraj-50 p-6">
@@ -133,7 +138,7 @@ export default function LocationManpowerPage({ content }: { content: LocationMan
         <div className="container mx-auto max-w-5xl px-4">
           <h2 className="section-title text-center">Before the first shift</h2>
           <Stagger className="mt-8 grid gap-6 md:grid-cols-3">{content.steps.map((step, index) => <StaggerItem key={step.title}><article className="h-full rounded-xl border border-shivraj-100 bg-white p-6"><span className="mb-4 block text-sm font-bold tracking-wider text-shivraj-600">STEP 0{index + 1}</span><h3 className="mb-3 text-xl font-semibold text-shivraj-900">{step.title}</h3><p className="leading-relaxed text-muted-foreground">{step.text}</p></article></StaggerItem>)}</Stagger>
-          <div className="mt-9 text-center"><Button asChild variant="outline" className="border-shivraj-300 text-shivraj-800 hover:bg-shivraj-100"><Link to="/labour-cost-calculator"><Calculator size={17} className="mr-2" aria-hidden="true" /> Estimate Phase {content.phase} Labour Cost</Link></Button></div>
+          <div className="mt-9 text-center"><Button asChild variant="outline" className="border-shivraj-300 text-shivraj-800 hover:bg-shivraj-100"><Link to="/labour-cost-calculator"><Calculator size={17} className="mr-2" aria-hidden="true" /> Estimate {label} Labour Cost</Link></Button></div>
         </div>
       </section>
 
@@ -143,18 +148,20 @@ export default function LocationManpowerPage({ content }: { content: LocationMan
           <Stagger className="grid gap-5 md:grid-cols-3">{content.related.map((service) => <StaggerItem key={service.to}><Link to={service.to} className="group block h-full rounded-xl border border-shivraj-100 p-6 transition-shadow hover:shadow-lg"><h3 className="mb-3 text-lg font-semibold text-shivraj-900">{service.title}</h3><p className="mb-4 text-sm leading-relaxed text-muted-foreground">{service.text}</p><span className="inline-flex items-center gap-1 text-sm font-medium text-shivraj-700">View service <ArrowRight size={15} aria-hidden="true" /></span></Link></StaggerItem>)}</Stagger>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-shivraj-700">
             <Link to="/locations">All service areas</Link>
-            <Link to="/locations/vapi-gidc-phase-1">Phase 1 manpower</Link>
-            <Link to={`/locations/vapi-gidc-phase-${content.phase === 2 ? 3 : 2}`}>Phase {content.phase === 2 ? 3 : 2} manpower</Link>
+            {[1, 2, 3, 4].filter((phase) => phase !== content.phase).map((phase) => (
+              <Link key={phase} to={`/locations/vapi-gidc-phase-${phase}`}>Phase {phase} manpower</Link>
+            ))}
+            {content.phase && <Link to="/locations/chanod-vapi">Chanod manpower</Link>}
           </div>
         </div>
       </section>
       <FaqSection title={`${area} manpower FAQs`} subtitle="Details worth checking before you book a team." items={content.faqs} />
       <section className="bg-shivraj-800 py-16 text-white">
         <div className="container mx-auto max-w-3xl px-4 text-center">
-          <h2 className="mb-4 text-3xl font-bold">Need workers at your Phase {content.phase} factory?</h2>
+          <h2 className="mb-4 text-3xl font-bold">Need workers at your {label} factory?</h2>
           <p className="mb-8 text-lg leading-relaxed text-shivraj-100">{content.closing}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg" className="bg-white text-shivraj-900 hover:bg-shivraj-50"><Link to={quoteEnquiry(enquiry)}>Request Phase {content.phase} Quote</Link></Button>
+            <Button asChild size="lg" className="bg-white text-shivraj-900 hover:bg-shivraj-50"><Link to={quoteEnquiry(enquiry)}>Request {label} Quote</Link></Button>
             <Button asChild size="lg" variant="outline" className="border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white"><a href="tel:+919998498311"><Phone size={18} className="mr-2" aria-hidden="true" /> Call +91 99984 98311</a></Button>
           </div>
         </div>

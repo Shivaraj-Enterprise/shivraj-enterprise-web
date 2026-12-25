@@ -22,3 +22,6 @@
 
 - [x] Create only Phase 2 and Phase 3 location pages with distinct, practical copy, enquiry links and FAQs.
 - [x] Link both pages from the existing spotlight and update both sitemaps; desktop/mobile, FAQ and quote-prefill checks passed, live sitemap verified, four sitemap tests passed and review clean.
+
+- [x] Add Phase 4 and Chanod pages with distinct practical content, links from both spotlights, and both sitemap entries.
+- [x] Check desktop/mobile pages, FAQs, enquiry prefills, sitemap coverage and build output; deploy and verify the updated sitemap. Four sitemap tests passed; review clean.

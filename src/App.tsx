@@ -17,6 +17,8 @@ import Locations from "./pages/Locations";
 import VapiGidcPhase1 from "./pages/VapiGidcPhase1";
 import VapiGidcPhase2 from "./pages/VapiGidcPhase2";
 import VapiGidcPhase3 from "./pages/VapiGidcPhase3";
+import VapiGidcPhase4 from "./pages/VapiGidcPhase4";
+import ChanodVapi from "./pages/ChanodVapi";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import GstTdsGuide from "./pages/GstTdsGuide";
@@ -70,6 +72,8 @@ const App = () => (
             <Route path="/locations/vapi-gidc-phase-1" element={<VapiGidcPhase1 />} />
             <Route path="/locations/vapi-gidc-phase-2" element={<VapiGidcPhase2 />} />
             <Route path="/locations/vapi-gidc-phase-3" element={<VapiGidcPhase3 />} />
+            <Route path="/locations/vapi-gidc-phase-4" element={<VapiGidcPhase4 />} />
+            <Route path="/locations/chanod-vapi" element={<ChanodVapi />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/gst-tds-manpower-supply-guide" element={<GstTdsGuide />} />
             <Route path="/blog/manpower-outsourcing-vs-in-house-hiring" element={<OutsourcingVsInHouse />} />

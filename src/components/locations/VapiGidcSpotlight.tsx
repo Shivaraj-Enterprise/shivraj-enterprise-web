@@ -13,6 +13,7 @@ const ZONES = [
     industries: "Packaging lines, assembly units, MSMEs & factory housekeeping",
     roles: "Packing gangs, sorting helpers, assembly staff & shift cleaners from local worker clusters.",
     enquiryArea: "Chanod, Vapi (396195)",
+    path: "/locations/chanod-vapi",
   },
   {
     name: "Vapi GIDC Phase 1",
@@ -52,6 +53,7 @@ const ZONES = [
     industries: "Paper mills, heavy fabrication & continuous process plants",
     roles: "24/7 rotating shift operators, boiler helpers & container loading/unloading gangs.",
     enquiryArea: "Vapi GIDC Phase 4",
+    path: "/locations/vapi-gidc-phase-4",
   },
 ] as const;
 

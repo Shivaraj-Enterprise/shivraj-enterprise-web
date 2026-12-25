@@ -3,7 +3,8 @@ export const SITE = "https://shivraj-enterprise.lovable.app";
 // Indexable built-in pages only. Review utilities and admin pages stay excluded.
 export const STATIC_URLS = [
   "/", "/about", "/services", "/locations", "/locations/vapi-gidc-phase-1",
-  "/locations/vapi-gidc-phase-2", "/locations/vapi-gidc-phase-3", "/blog", "/contact",
+  "/locations/vapi-gidc-phase-2", "/locations/vapi-gidc-phase-3",
+  "/locations/vapi-gidc-phase-4", "/locations/chanod-vapi", "/blog", "/contact",
   "/terms", "/careers", "/labour-cost-calculator",
   "/services/manpower-supply-services",
   "/services/manpower-outsourcing-services",

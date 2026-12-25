@@ -87,6 +87,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shivraj-enterprise.lovable.app/locations/vapi-gidc-phase-4</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://shivraj-enterprise.lovable.app/locations/chanod-vapi</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shivraj-enterprise.lovable.app/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
