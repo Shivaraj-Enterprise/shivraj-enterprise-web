@@ -5,6 +5,7 @@ export const STATIC_URLS = [
   "/", "/about", "/services", "/locations", "/locations/vapi-gidc-phase-1",
   "/locations/vapi-gidc-phase-2", "/locations/vapi-gidc-phase-3",
   "/locations/vapi-gidc-phase-4", "/locations/chanod-vapi", "/blog", "/contact",
+  "/locations/vapi-gidc-phases-1-4",
   "/terms", "/careers", "/labour-cost-calculator",
   "/services/manpower-supply-services",
   "/services/manpower-outsourcing-services",

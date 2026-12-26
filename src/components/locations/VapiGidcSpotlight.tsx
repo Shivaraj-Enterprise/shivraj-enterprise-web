@@ -169,6 +169,9 @@ export default function VapiGidcSpotlight() {
                 </p>
               </div>
               <div className="flex flex-col gap-2.5">
+                <Button asChild variant="outline" className="w-full border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                  <Link to="/locations/vapi-gidc-phases-1-4">Explore Phases 1–4 Manpower</Link>
+                </Button>
                 <Button asChild className="w-full bg-white text-shivraj-900 hover:bg-shivraj-50">
                   <a href={whatsappEnquiry(beltMessage)} target="_blank" rel="noopener noreferrer">
                     <MessageCircle size={16} className="mr-2" />

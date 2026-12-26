@@ -28,6 +28,7 @@ export interface LocationManpowerContent {
   steps: { title: string; text: string }[];
   faqs: FaqItem[];
   related: { to: string; title: string; text: string }[];
+  locations?: { to: string; title: string; text: string }[];
   closing: string;
 }
 
@@ -105,6 +106,14 @@ export default function LocationManpowerPage({ content }: { content: LocationMan
             <h2 className="section-title text-left">{content.heading}</h2>
             <div className="space-y-4 text-lg leading-relaxed text-muted-foreground">{content.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
           </Reveal>
+          {content.locations && <div className="mt-12">
+            <h2 className="mb-6 text-2xl font-bold text-shivraj-800 md:text-3xl">Explore each Vapi GIDC phase</h2>
+            <div className="grid gap-5 sm:grid-cols-2">{content.locations.map((location) => <Link key={location.to} to={location.to} className="rounded-xl border border-shivraj-100 bg-shivraj-50 p-6 transition-shadow hover:shadow-md">
+              <h3 className="mb-3 text-xl font-semibold text-shivraj-900">{location.title}</h3>
+              <p className="mb-4 leading-relaxed text-muted-foreground">{location.text}</p>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-shivraj-700">View phase details <ArrowRight size={16} aria-hidden="true" /></span>
+            </Link>)}</div>
+          </div>}
           <div className="mt-14">
             <h2 className="mb-6 text-2xl font-bold text-shivraj-800 md:text-3xl">Where a team can help in {label}</h2>
             <Stagger className="grid gap-5 md:grid-cols-2">
@@ -148,6 +157,7 @@ export default function LocationManpowerPage({ content }: { content: LocationMan
           <Stagger className="grid gap-5 md:grid-cols-3">{content.related.map((service) => <StaggerItem key={service.to}><Link to={service.to} className="group block h-full rounded-xl border border-shivraj-100 p-6 transition-shadow hover:shadow-lg"><h3 className="mb-3 text-lg font-semibold text-shivraj-900">{service.title}</h3><p className="mb-4 text-sm leading-relaxed text-muted-foreground">{service.text}</p><span className="inline-flex items-center gap-1 text-sm font-medium text-shivraj-700">View service <ArrowRight size={15} aria-hidden="true" /></span></Link></StaggerItem>)}</Stagger>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-shivraj-700">
             <Link to="/locations">All service areas</Link>
+            {content.slug !== "vapi-gidc-phases-1-4" && <Link to="/locations/vapi-gidc-phases-1-4">Phases 1–4 overview</Link>}
             {[1, 2, 3, 4].filter((phase) => phase !== content.phase).map((phase) => (
               <Link key={phase} to={`/locations/vapi-gidc-phase-${phase}`}>Phase {phase} manpower</Link>
             ))}

@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Add and check the combined Vapi GIDC Phases 1–4 overview, four phase cards, Homepage/Locations links, FAQs, enquiry prefills and mobile layout. Both sitemaps updated; live sitemap verified, four sitemap tests passed and review clean.
 - [ ] Publish the international manufacturing-safety article after the workspace AI credit block is resolved and Lovable Cloud is awake. First draft failed editorial review; replacement stopped during revision with `credit_hard_block_workspace`. Never bypass the review or retry while blocked.
 - [ ] After publication, attach the prepared private cover (`blog-assets/covers/international-industrial-workforce-dec-2026.webp`), check the article and LinkedIn outcome, and update/publish the static sitemap before resubmitting search engines. No article URL exists yet.
 - [x] Deploy protected manual editorial recovery with the existing freshness, international rotation, deduplication and quality gates; all 31 relevant tests and the function typecheck passed.
