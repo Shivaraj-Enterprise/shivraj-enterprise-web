@@ -11,7 +11,7 @@ const Footer = () => {
   return (
     <footer className="bg-shivraj-900 text-white">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -64,6 +64,19 @@ const Footer = () => {
               </li>
             </ul>
           </div>
+
+          <nav aria-label="Footer service areas">
+            <h3 className="text-xl font-semibold mb-4">Vapi GIDC & Chanod</h3>
+            <ul className="space-y-2">
+              <li><Link to="/locations/vapi-gidc-phase-1" className="text-shivraj-100 hover:text-white">Vapi GIDC Phase 1</Link></li>
+              <li><Link to="/locations/vapi-gidc-phase-2" className="text-shivraj-100 hover:text-white">Vapi GIDC Phase 2</Link></li>
+              <li><Link to="/locations/vapi-gidc-phase-3" className="text-shivraj-100 hover:text-white">Vapi GIDC Phase 3</Link></li>
+              <li><Link to="/locations/vapi-gidc-phase-4" className="text-shivraj-100 hover:text-white">Vapi GIDC Phase 4</Link></li>
+              <li><Link to="/locations/vapi-gidc-phases-1-4" className="text-shivraj-100 hover:text-white">Vapi GIDC Phases 1–4</Link></li>
+              <li><Link to="/locations/chanod-vapi" className="text-shivraj-100 hover:text-white">Chanod, Vapi</Link></li>
+              <li><Link to="/locations" className="text-shivraj-100 hover:text-white">All Service Areas</Link></li>
+            </ul>
+          </nav>
 
           {/* Contact Info */}
           <div>
