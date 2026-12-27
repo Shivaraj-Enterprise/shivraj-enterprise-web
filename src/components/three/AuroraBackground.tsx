@@ -26,7 +26,9 @@ const AuroraBackground = ({
           <img
             src={heroBg}
             alt=""
-            loading="lazy"
+            loading="eager"
+            // Lowercase: React 18 does not know the camelCase spelling and warns.
+            {...{ fetchpriority: "high" }}
             decoding="async"
             className={`absolute inset-0 w-full h-full object-cover motion-safe:animate-[kenburns_30s_ease-in-out_infinite_alternate] ${videoOpacity}`}
           />

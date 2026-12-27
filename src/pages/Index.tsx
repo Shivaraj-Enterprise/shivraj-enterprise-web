@@ -13,7 +13,7 @@ import PostCard from "@/components/blog/PostCard";
 import { useBlogPosts } from "@/hooks/useBlogPosts";
 import logo from "@/assets/logo.webp";
 import { useCompanyProfileUrl } from "@/hooks/useCompanyProfileUrl";
-import auroriumLogo from "@/assets/clients/aurorium.png.asset.json";
+import auroriumLogo from "@/assets/clients/aurorium.webp.asset.json";
 import vertellusLogo from "@/assets/clients/vertellus.jpg.asset.json";
 import microOrgoLogo from "@/assets/clients/micro-orgo-chem.jpg.asset.json";
 import hexacellLogo from "@/assets/clients/hexacell.jpg.asset.json";
@@ -49,7 +49,7 @@ const Index = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="flex justify-center mb-6">
               <div className="home-logo bg-card rounded-full p-4 shadow-lg">
-                <img src={logo} alt="Shivraj Enterprise logo" width={80} height={80} loading="eager" fetchPriority="high" decoding="async" className="h-16 w-16 md:h-20 md:w-20 object-contain" />
+                <img src={logo} alt="Shivraj Enterprise logo" width={80} height={80} loading="eager" {...{ fetchpriority: "high" }} decoding="async" className="h-16 w-16 md:h-20 md:w-20 object-contain" />
               </div>
             </div>
             <div className="flex justify-center mb-5"><GoogleRatingBadge /></div>
