@@ -115,6 +115,8 @@ const About = () => {
                 ["GSTIN", "24AERPY4658M1ZF"],
                 ["Provident Fund (PF) Registration", "1448586"],
                 ["ESIC Registration", "39000538650000300"],
+                ["Udyam Registration (MSME)", "UDYAM-GJ-25-0008624"],
+                ["Gujarat Shram Setu (OSHWC Registration)", "REG/OSHWC/GJ/VAL/2026/002211"],
                 ["Labour Law Compliance Certificates", "Active"],
               ].map(([label, value]) => (
                 <StaggerItem key={label} className="flex items-start bg-white border border-shivraj-100 rounded-lg p-4 shadow-sm transition-shadow hover:shadow-md">
