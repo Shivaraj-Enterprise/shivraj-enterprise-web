@@ -13,6 +13,12 @@ Deno.test("publication requires 85 editorial and 80 SEO inclusive", () => {
 Deno.test("unsupported claims block even a perfect score", () => {
   assertEquals(editorialPasses(100, { ...good, score: 100, unsupported_claims: ["Invented factory visit"] }), false);
 });
+Deno.test("long reviewer feedback remains usable and every unsupported claim still blocks publication", () => {
+  const review = { ...good, score: 100, revision_notes: Array(13).fill("Remove the unsupported assertion"),
+    unsupported_claims: Array(13).fill("Unverified legal requirement") };
+  assertEquals(ReviewOutput.safeParse(review).success, true);
+  assertEquals(editorialPasses(100, review), false);
+});
 Deno.test("malformed scores cannot pass reviewer validation", () => {
   for (const score of [101, -1, 85.5, "95"]) assertEquals(ReviewOutput.safeParse({ ...good, score }).success, false);
   assertEquals(ReviewOutput.safeParse({ score: 90 }).success, false);

@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Repair weekly editorial feedback handling and failed-topic deduplication; 20 tests, function typecheck and independent review passed; deployed.
+- [ ] Publish December 28 Gujarat checklist only after natural-writing 85+, SEO 80+ and factual checks, then verify the article, cover and distribution. Blocked: writer returned AI access denied (403), cover reported workspace credit limit reached, and Lovable Cloud is paused. Do not retry until access and Cloud are restored.
 - [x] PageSpeed phase 1: banner picture requested from the first HTML at high priority, Aurorium logo shrunk. Local lab LCP unchanged (~7s) because the picture still waits for the app script.
 - [ ] PageSpeed phase 3 (load each page's code only when opened) is the fix for that wait; phases 2, 4 and 5 also pending. Waiting for the owner's go-ahead.
 - [x] Add and check the combined Vapi GIDC Phases 1–4 overview, four phase cards, Homepage/Locations links, FAQs, enquiry prefills and mobile layout. Both sitemaps updated; live sitemap verified, four sitemap tests passed and review clean.

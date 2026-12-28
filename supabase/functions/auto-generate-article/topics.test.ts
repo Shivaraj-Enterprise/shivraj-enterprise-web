@@ -1,5 +1,12 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { isDuplicate, preferredScope, scopeCandidates, isoWeek, jaccard, weeklyPublicationState } from "./topics.ts";
+import { isDuplicate, preferredScope, scopeCandidates, isoWeek, jaccard, weeklyPublicationState, publishedTopicKeywords } from "./topics.ts";
+
+Deno.test("failed drafts do not reserve topics but published topics remain duplicates", () => {
+  const keywords = publishedTopicKeywords([{ keyword: "Gujarat compliance checklist", post_id: null },
+    { keyword: "Factory wage audit", post_id: "published-post" }]);
+  assertEquals(isDuplicate("Gujarat compliance checklist", keywords), false);
+  assertEquals(isDuplicate("Factory wage audit", keywords), true);
+});
 
 Deno.test("near-identical topics are rejected as duplicates", () => {
   assertEquals(isDuplicate("Minimum wages Gujarat 2026 update", ["Minimum Wages in Gujarat 2026"]), true);

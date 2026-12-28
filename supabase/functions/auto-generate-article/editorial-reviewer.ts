@@ -6,8 +6,8 @@ import { NATURAL_WRITING_RULES, type EditorialReview } from "./editorial-quality
 
 export const ReviewOutput = z.object({
   score: z.number().int().min(0).max(100),
-  revision_notes: z.array(z.string().min(1).max(1500)).max(12),
-  unsupported_claims: z.array(z.string().min(1).max(1500)).max(12),
+  revision_notes: z.array(z.string().min(1).max(1500)),
+  unsupported_claims: z.array(z.string().min(1).max(1500)),
 }).strict();
 
 export async function reviewArticle(article: unknown, evidence: unknown): Promise<EditorialReview> {

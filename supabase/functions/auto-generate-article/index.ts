@@ -18,7 +18,7 @@ const supabase = createClient(SUPABASE_URL, SERVICE_ROLE);
 
 import { findTrends, pickBest, GatewayStop, normalize, type Topic } from "./trends.ts";
 import { localSearchInsights } from "../_shared/local-search.ts";
-import { isoWeek, weeklyPublicationState, type Scope } from "./topics.ts";
+import { isoWeek, weeklyPublicationState, publishedTopicKeywords, type Scope } from "./topics.ts";
 import { discoveryPhrases, EMPTY_SIGNALS, growthSignals, type GrowthSignals } from "./growth-signals.ts";
 import { prepareManualTopic } from "./manual-topic.ts";
 
@@ -334,8 +334,8 @@ Deno.serve(async (req) => {
     let signals: GrowthSignals = EMPTY_SIGNALS;
     try {
       const { data: posts } = await supabase.from("blog_posts").select("title, slug");
-      const { data: past } = await supabase.from("blog_topic_history").select("keyword, scope, created_at").eq("chosen", true);
-      const existing = [...(posts ?? []).map((p) => p.title as string), ...(posts ?? []).map((p) => (p.slug as string).replace(/-/g, " ")), ...(past ?? []).map((p) => p.keyword as string)];
+      const { data: past } = await supabase.from("blog_topic_history").select("keyword, post_id").eq("chosen", true);
+      const existing = [...(posts ?? []).map((p) => p.title as string), ...(posts ?? []).map((p) => (p.slug as string).replace(/-/g, " ")), ...publishedTopicKeywords(past ?? [])];
       signals = await loadGrowthSignals();
       const candidates = body.manual_topic
         ? [prepareManualTopic(body.manual_topic, existing)]

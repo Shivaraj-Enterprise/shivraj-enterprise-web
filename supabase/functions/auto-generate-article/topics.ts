@@ -19,6 +19,11 @@ export function isDuplicate(candidate: string, existing: string[]): boolean {
   return existing.some((e) => jaccard(candidate, e) >= SIMILARITY_LIMIT);
 }
 
+/** Failed drafts are not articles and must not reserve a topic indefinitely. */
+export function publishedTopicKeywords(history: Array<{ keyword: string; post_id: string | null }>): string[] {
+  return history.filter(row => Boolean(row.post_id)).map(row => row.keyword);
+}
+
 export type Scope = "local" | "india" | "global";
 
 /** Calendar-week rotation anchored to the November 30 local article, in Indian time. */
