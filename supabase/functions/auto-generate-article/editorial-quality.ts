@@ -4,12 +4,17 @@ export const MAX_REWRITES = 2;
 
 export const NATURAL_WRITING_RULES = `Write clear, practical English for a factory owner or HR manager, not promotional AI prose.
 Open with the actual buyer problem or verified news, never "in today's fast-paced landscape".
-Avoid stock phrases: delve into, game-changer, unlock the potential, seamless solutions,
-ever-evolving landscape, a testament to, it is crucial to note, in conclusion.
-Vary sentence length naturally without quotas. Use concrete verbs, useful headings and short paragraphs.
+Use short, common words and simple verbs like "is" and "are" instead of "serves as" or "stands as".
+Never use long dashes (em dashes). Use a comma or a period instead.
+Do not group points in threes out of habit; if there are two points, give two.
+Do not write "it's not X, it's Y" or "not just X, but Y"; state directly what it is.
+Avoid trailing phrases like "highlighting the significance" or "reflecting the culture".
+Skip empty words: crucial, seamless, vibrant, game-changing, delve, tapestry, pivotal, landscape, unlock the potential, a testament to, in conclusion.
+Mix short and long sentences naturally. Use useful headings and short paragraphs.
 Avoid repeating the introduction in every section or adding filler to meet a word count.
 Use industrial examples only when relevant; label hypothetical examples explicitly.
 Never invent client stories, quotations, site visits, experience, company licences, prices or legal claims.
+If something is uncertain or pending final notification, state that once in plain words.
 Do not pretend a person wrote this, insert deliberate mistakes, or claim to defeat AI detectors.
 Keep news geography, factual evidence, citations and existing HTML/SEO requirements intact.`;
 
