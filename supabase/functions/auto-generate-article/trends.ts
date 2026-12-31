@@ -55,6 +55,12 @@ export async function pickBest(candidates: Topic[], existingTitles: string[], no
   const all: (Topic & { score?: number; rejected?: string })[] = candidates.map((c) => isDuplicate(c.keyword, existingTitles) ? { ...c, rejected: "too similar to an existing article" } : c.scope !== want ? { ...c, rejected: `weekly rotation requires ${want}` } : { ...c });
   const fresh = scopeCandidates(all.filter((c) => !c.rejected), want);
   if (!fresh.length) return { chosen: null, all };
+  // A single eligible choice needs no paid comparison or extra news-volume lookup.
+  if (fresh.length === 1) {
+    const chosen = fresh[0];
+    chosen.reason = "Only eligible fresh topic after rotation and duplicate checks";
+    return { chosen, all };
+  }
   // Second search pass: how much fresh coverage each topic has right now.
   const coverage = await Promise.all(fresh.map(async (c) => ({ keyword: c.keyword, recent_articles: (await googleNewsSearch(c.keyword, 10)).length })));
   const out = z.object({ scores: z.array(z.object({ i: z.number().int().nonnegative(), score: z.number().min(0).max(100) })), best: z.number().int().nonnegative(), reason: z.string() }).parse(await editorialJson(
