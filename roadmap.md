@@ -6,7 +6,8 @@
 - [x] PageSpeed phase 1: banner picture requested from the first HTML at high priority, Aurorium logo shrunk. Local lab LCP unchanged (~7s) because the picture still waits for the app script.
 - [x] PageSpeed phase 2: Google font no longer holds up the first paint; homepage checked, font loads. Speed gain not measured.
 - [x] PageSpeed phase 3: secondary pages load on demand. Homepage excludes admin/calculator page downloads; blog, calculator and admin sign-in render; build OK. Speed score not measured.
-- [ ] PageSpeed phases 4 and 5: accessibility and animation fixes await the owner's go-ahead.
+- [x] PageSpeed phase 4: accessible animated text, named review ratings and darker location-card descriptions.
+- [ ] PageSpeed phase 5: animation fixes await the owner's go-ahead.
 - [x] Add and check the combined Vapi GIDC Phases 1–4 overview, four phase cards, Homepage/Locations links, FAQs, enquiry prefills and mobile layout. Both sitemaps updated; live sitemap verified, four sitemap tests passed and review clean.
 - [ ] Publish the international manufacturing-safety article after the workspace AI credit block is resolved and Lovable Cloud is awake. First draft failed editorial review; replacement stopped during revision with `credit_hard_block_workspace`. Never bypass the review or retry while blocked.
 - [ ] After publication, attach the prepared private cover (`blog-assets/covers/international-industrial-workforce-dec-2026.webp`), check the article and LinkedIn outcome, and update/publish the static sitemap before resubmitting search engines. No article URL exists yet.

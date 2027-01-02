@@ -14,7 +14,8 @@ const BlurText = ({ text, className = "", delay = 0, as = "h2" }: BlurTextProps)
   const words = text.split(" ");
   const Tag = motion[as] as typeof motion.h2;
   return (
-    <Tag ref={ref as never} className={className} aria-label={text}>
+    <Tag ref={ref as never} className={className}>
+      <span className="sr-only">{text}</span>
       {words.map((w, i) => (
         <motion.span
           key={`${w}-${i}`}

@@ -103,7 +103,7 @@ export default function VapiGidcSpotlight() {
               </div>
               <div>
                 <h3 className="font-semibold text-shivraj-900 text-base">{title}</h3>
-                <p className="text-sm text-muted-foreground mt-0.5">{text}</p>
+                <p className="text-sm text-shivraj-800 mt-0.5">{text}</p>
               </div>
             </div>
           ))}
@@ -125,7 +125,7 @@ export default function VapiGidcSpotlight() {
                   </div>
                   <p className="text-xs font-medium text-shivraj-600 mb-3">{zone.area}</p>
                   <p className="text-sm font-medium text-foreground mb-1.5">{zone.industries}</p>
-                  <p className="text-sm text-muted-foreground mb-5">{zone.roles}</p>
+                  <p className="text-sm text-shivraj-800 mb-5">{zone.roles}</p>
                 </div>
                 <div className="flex flex-col gap-2">
                   {"path" in zone && (

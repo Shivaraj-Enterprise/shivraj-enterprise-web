@@ -21,7 +21,7 @@ const GoogleReviewsSection = () => (
         {reviews.map((r, i) => (
           <Reveal key={r.name} delay={i * 0.08}>
             <figure className="h-full rounded-2xl border border-shivraj-100 bg-shivraj-50 p-6 shadow-sm">
-              <div className="flex text-yellow-500 mb-3" aria-label="5 out of 5 stars">
+              <div role="img" className="flex text-yellow-500 mb-3" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, k) => <Star key={k} size={16} fill="currentColor" />)}
               </div>
               <blockquote className="text-lg text-gray-800">“{r.text}”</blockquote>
