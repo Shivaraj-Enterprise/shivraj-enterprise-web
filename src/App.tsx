@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -6,44 +7,44 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
-import AdminSocialStudio from "./pages/AdminSocialStudio";
-import About from "./pages/About";
-import Services from "./pages/Services";
-import Contact from "./pages/Contact";
-import Review from "./pages/Review";
-import ReviewCard from "./pages/ReviewCard";
-import Terms from "./pages/Terms";
-import Locations from "./pages/Locations";
-import VapiGidcPhase1 from "./pages/VapiGidcPhase1";
-import VapiGidcPhase2 from "./pages/VapiGidcPhase2";
-import VapiGidcPhase3 from "./pages/VapiGidcPhase3";
-import VapiGidcPhase4 from "./pages/VapiGidcPhase4";
-import VapiGidcPhases from "./pages/VapiGidcPhases";
-import ChanodVapi from "./pages/ChanodVapi";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import GstTdsGuide from "./pages/GstTdsGuide";
-import OutsourcingVsInHouse from "./pages/OutsourcingVsInHouse";
-import HrComplianceChecklist from "./pages/HrComplianceChecklist";
-import StatutoryComplianceGuide from "./pages/StatutoryComplianceGuide";
-import ServiceDetail from "./pages/ServiceDetail";
+const AdminSocialStudio = lazy(() => import("./pages/AdminSocialStudio"));
+const About = lazy(() => import("./pages/About"));
+const Services = lazy(() => import("./pages/Services"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Review = lazy(() => import("./pages/Review"));
+const ReviewCard = lazy(() => import("./pages/ReviewCard"));
+const Terms = lazy(() => import("./pages/Terms"));
+const Locations = lazy(() => import("./pages/Locations"));
+const VapiGidcPhase1 = lazy(() => import("./pages/VapiGidcPhase1"));
+const VapiGidcPhase2 = lazy(() => import("./pages/VapiGidcPhase2"));
+const VapiGidcPhase3 = lazy(() => import("./pages/VapiGidcPhase3"));
+const VapiGidcPhase4 = lazy(() => import("./pages/VapiGidcPhase4"));
+const VapiGidcPhases = lazy(() => import("./pages/VapiGidcPhases"));
+const ChanodVapi = lazy(() => import("./pages/ChanodVapi"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const GstTdsGuide = lazy(() => import("./pages/GstTdsGuide"));
+const OutsourcingVsInHouse = lazy(() => import("./pages/OutsourcingVsInHouse"));
+const HrComplianceChecklist = lazy(() => import("./pages/HrComplianceChecklist"));
+const StatutoryComplianceGuide = lazy(() => import("./pages/StatutoryComplianceGuide"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 import { servicePages } from "./data/servicePages";
 import ScrollToTop from "./components/ScrollToTop";
 
-import AdminLogin from "./pages/AdminLogin";
-import AdminResetPassword from "./pages/AdminResetPassword";
-import AdminSubmissions from "./pages/AdminSubmissions";
-import AdminAuditLog from "./pages/AdminAuditLog";
-import AdminRoles from "./pages/AdminRoles";
-import AdminCompanyProfile from "./pages/AdminCompanyProfile";
-import AdminBlogList from "./pages/AdminBlogList";
-import AdminBlogSeo from "./pages/AdminBlogSeo";
-import AdminBlogEditor from "./pages/AdminBlogEditor";
-import AdminRateCard from "./pages/AdminRateCard";
-import LabourCostCalculator from "./pages/LabourCostCalculator";
-import Careers from "./pages/Careers";
-import AdminJobApplications from "./pages/AdminJobApplications";
-import NotFound from "./pages/NotFound";
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminResetPassword = lazy(() => import("./pages/AdminResetPassword"));
+const AdminSubmissions = lazy(() => import("./pages/AdminSubmissions"));
+const AdminAuditLog = lazy(() => import("./pages/AdminAuditLog"));
+const AdminRoles = lazy(() => import("./pages/AdminRoles"));
+const AdminCompanyProfile = lazy(() => import("./pages/AdminCompanyProfile"));
+const AdminBlogList = lazy(() => import("./pages/AdminBlogList"));
+const AdminBlogSeo = lazy(() => import("./pages/AdminBlogSeo"));
+const AdminBlogEditor = lazy(() => import("./pages/AdminBlogEditor"));
+const AdminRateCard = lazy(() => import("./pages/AdminRateCard"));
+const LabourCostCalculator = lazy(() => import("./pages/LabourCostCalculator"));
+const Careers = lazy(() => import("./pages/Careers"));
+const AdminJobApplications = lazy(() => import("./pages/AdminJobApplications"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -55,6 +56,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <Suspense fallback={<div role="status" className="flex min-h-screen items-center justify-center bg-background text-foreground">Loading page...</div>}>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
@@ -100,6 +102,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

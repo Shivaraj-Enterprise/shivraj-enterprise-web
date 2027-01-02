@@ -27,3 +27,5 @@
 - Monday growth engine (`monday-growth-engine`) snapshots weekly Google and Bing data plus up to 3 Semrush keyword calls (free-plan quota) into `growth_reports`, emails the owner, and writes 3 search-driven FAQs into `weekly_trending_content` (read by the homepage) and resubmits the sitemap plus last week's articles to Bing; it never edits code or business facts (rates, contacts), so live changes stay safe.
 - Monday local demand research uses one cached, batched Perplexity Search request with Google News fallback; only dated seven-day local industry evidence enters FAQs and the stored owner briefing, so speculative expansion/tender signals never become confirmed leads or automatic outreach.
 - LinkedIn caption and carousel rules live in `supabase/functions/publish-linkedin/AGENTS.md`.
+
+- Keep the homepage eagerly loaded and secondary pages lazy-loaded inside the existing router with Suspense; this avoids downloading admin and calculator code on the first visit.
