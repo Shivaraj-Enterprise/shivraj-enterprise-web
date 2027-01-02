@@ -25,7 +25,9 @@
     <!-- Banner picture: fetched from the first HTML so it doesn't wait for the app script. Vite rewrites the path. -->
     <link rel="preload" as="image" href="/src/assets/hero-bg.webp" type="image/webp" fetchpriority="high" />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <!-- Font loads without holding up the first paint; the system font shows until it arrives. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Manpower Supplier in Vapi GIDC | Shivraj Enterprise" />

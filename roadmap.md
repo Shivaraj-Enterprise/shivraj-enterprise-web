@@ -4,7 +4,8 @@
 - [x] Published the Gujarat compliance checklist article (written directly at the owner's request, without the automated 85+ review). Not yet shared to LinkedIn.
 - [x] Remove unnecessary paid topic selection when only one eligible topic remains, preserving duplicate and rotation checks; 26 tests passed, review clean and deployed.
 - [x] PageSpeed phase 1: banner picture requested from the first HTML at high priority, Aurorium logo shrunk. Local lab LCP unchanged (~7s) because the picture still waits for the app script.
-- [ ] PageSpeed phase 3 (load each page's code only when opened) is the fix for that wait; phases 2, 4 and 5 also pending. Waiting for the owner's go-ahead.
+- [x] PageSpeed phase 2: Google font no longer holds up the first paint; homepage checked, font loads. Speed gain not measured.
+- [ ] PageSpeed phase 3 (load each page's code only when opened) is the fix for the banner wait; phases 4 and 5 also pending. Waiting for the owner's go-ahead.
 - [x] Add and check the combined Vapi GIDC Phases 1–4 overview, four phase cards, Homepage/Locations links, FAQs, enquiry prefills and mobile layout. Both sitemaps updated; live sitemap verified, four sitemap tests passed and review clean.
 - [ ] Publish the international manufacturing-safety article after the workspace AI credit block is resolved and Lovable Cloud is awake. First draft failed editorial review; replacement stopped during revision with `credit_hard_block_workspace`. Never bypass the review or retry while blocked.
 - [ ] After publication, attach the prepared private cover (`blog-assets/covers/international-industrial-workforce-dec-2026.webp`), check the article and LinkedIn outcome, and update/publish the static sitemap before resubmitting search engines. No article URL exists yet.
